@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESC 2026 Party Voting 🎤</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #003DA5;
+    --yellow: #FFD700;
+    --accent: #e040fb;
+    --dark: #08081a;
+    --card: #12122a;
+    --card2: #1a1a38;
+    --text: #eef;
+    --sub: #8899bb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--dark); color: var(--text); font-family: 'Nunito', sans-serif; max-width: 500px; margin: 0 auto; min-height: 100vh; }
+
+  /* NAME SCREEN */
+  #name-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 32px; text-align: center; background: linear-gradient(160deg, #001a6e 0%, #08081a 60%); }
+  .name-emoji { font-size: 60px; margin-bottom: 16px; animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .name-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--yellow); letter-spacing: 2px; margin-bottom: 4px; }
+  .name-sub { color: var(--sub); font-size: 15px; margin-bottom: 32px; }
+  .name-label { color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .name-input { width: 100%; max-width: 300px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--yellow); background: #1a1a35; color: #fff; font-size: 18px; font-family: 'Nunito', sans-serif; outline: none; text-align: center; margin-bottom: 16px; }
+  .name-btn { background: var(--yellow); color: #000; border: none; border-radius: 14px; padding: 14px 36px; font-size: 17px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; transition: transform 0.1s; }
+  .name-btn:active { transform: scale(0.96); }
+  .name-hint { color: var(--sub); font-size: 13px; max-width: 280px; line-height: 1.6; margin-top: 20px; }
+
+  /* MAIN APP */
+  #app { display: none; }
+  header { background: var(--blue); padding: 12px 16px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px #0009; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--yellow); letter-spacing: 2px; }
+  .header-user { font-size: 13px; color: #aaccee; }
+  .tabs { display: flex; gap: 2px; }
+  .tab { flex: 1; background: transparent; border: none; color: #99aabb; padding: 9px 4px; cursor: pointer; border-bottom: 3px solid transparent; font-size: 13px; font-weight: 700; font-family: 'Nunito', sans-serif; transition: all 0.2s; }
+  .tab.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+  /* PANELS */
+  .panel { display: none; padding: 14px 12px 90px; }
+  .panel.active { display: block; }
+
+  /* VOTE PANEL */
+  .progress-box { background: var(--card); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  .progress-text { font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+  .progress-bar { background: #222; border-radius: 8px; height: 8px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, var(--blue), var(--yellow)); height: 8px; border-radius: 8px; transition: width 0.4s; width: 0%; }
+
+  .country-card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; border: 1px solid #1e1e40; transition: border-color 0.2s; }
+  .country-card.voted { border-color: var(--yellow)44; }
+  .country-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .flag { font-size: 30px; line-height: 1; }
+  .country-info { flex: 1; }
+  .country-name { font-weight: 800; font-size: 15px; }
+  .artist-name { font-size: 13px; color: var(--sub); margin-top: 2px; }
+  .song-name { font-size: 12px; color: var(--yellow); margin-top: 2px; font-style: italic; }
+  .my-score { background: var(--yellow); color: #000; border-radius: 8px; padding: 3px 10px; font-weight: 900; font-size: 14px; align-self: flex-start; white-space: nowrap; }
+
+  .score-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .score-btn { background: var(--card2); border: 1px solid #2a2a50; color: #ccc; border-radius: 8px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.15s; min-width: 36px; }
+  .score-btn:hover { background: #222244; border-color: var(--yellow)66; }
+  .score-btn.active { background: var(--yellow); color: #000; border-color: var(--yellow); }
+  .pts-label { font-size: 11px; color: var(--accent); margin-top: 6px; font-weight: 700; }
+
+  .submit-btn { background: linear-gradient(90deg, var(--blue), #6a00cc); color: #fff; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; margin-top: 16px; font-family: 'Nunito', sans-serif; transition: opacity 0.2s; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .sync-note { text-align: center; font-size: 11px; color: #445566; margin-top: 8px; }
+
+  /* STATUS MESSAGES */
+  .status-msg { text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; margin-top: 10px; display: none; }
+  .status-msg.success { background: #0d3320; color: #4caf50; display: block; }
+  .status-msg.error { background: #330d0d; color: #f44; display: block; }
+  .status-msg.loading { background: #0d1a33; color: #aad; display: block; }
+
+  /* RANKING PANEL */
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--yellow); letter-spacing: 1px; margin-bottom: 4px; }
+  .section-sub { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
+  .rank-row { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .rank-pos { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--yellow); min-width: 32px; }
+  .rank-pos.top3 { color: #fff; }
+  .rank-flag { font-size: 24px; }
+  .rank-info { flex: 1; }
+  .rank-country { font-weight: 800; font-size: 14px; }
+  .rank-artist { font-size: 11px; color: var(--sub); }
+  .rank-scores { text-align: right; }
+  .rank-pts { font-weight: 900; font-size: 18px; color: var(--yellow); }
+  .rank-voters { font-size: 11px; color: #556; }
+
+  .refresh-btn { background: var(--card); border: 1px solid #333; color: #aad; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; margin-top: 12px; }
+
+  /* FRIENDS PANEL */
+  .friend-card { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .friend-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; flex-shrink: 0; }
+  .friend-name { font-weight: 800; font-size: 15px; }
+  .friend-meta { font-size: 12px; color: var(--sub); }
+  .friend-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .friend-badge { background: var(--card2); border-radius: 8px; padding: 3px 8px; font-size: 12px; color: #ccc; }
+  .no-data { text-align: center; color: var(--sub); padding: 40px 20px; font-size: 15px; line-height: 1.6; }
+
+  /* LEADERBOARD */
+  .leaderboard { background: #0d001f; border-radius: 16px; padding: 16px; margin-top: 20px; }
+  .lb-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px; }
+  .lb-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #1a1a35; }
+  .lb-medal { font-size: 20px; min-width: 32px; }
+  .lb-name { flex: 1; font-weight: 700; }
+  .lb-score { color: var(--yellow); font-weight: 900; font-size: 16px; }
+
+  /* FINAL RESULT SECTION */
+  .final-section { background: #180030; border-radius: 16px; padding: 16px; margin-top: 24px; }
+  .final-title { font-size: 16px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .final-sub { font-size: 13px; color: var(--sub); margin-bottom: 14px; line-height: 1.5; }
+  .final-picker { display: flex; flex-direction: column; gap: 6px; }
+  .final-item { display: flex; align-items: center; gap: 8px; background: #110022; border-radius: 8px; padding: 8px 10px; }
+  .final-rank { color: var(--yellow); font-weight: 800; min-width: 28px; font-size: 14px; }
+  .remove-btn { margin-left: auto; background: transparent; border: none; color: #f44; cursor: pointer; font-size: 16px; }
+  .picker-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .picker-btn { background: var(--card2); border: 1px solid var(--accent)44; color: #ccc; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700; }
+  .picker-btn:hover { border-color: var(--accent); color: #fff; }
+  .final-save-btn { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 12px; width: 100%; font-size: 15px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; margin-top: 12px; }
+  .open-final-btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; }
+  .final-result-display { margin-top: 12px; }
+  .final-result-item { font-size: 13px; color: #ccc; padding: 4px 0; }
+
+  /* Loading spinner */
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff4; border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAME SCREEN -->
+<div id="name-screen">
+  <div class="name-emoji">🎤</div>
+  <div class="name-title">ESC 2026 Party</div>
+  <div class="name-sub">Wien · 16. Mai 2026 · Finale</div>
+  <div class="name-label">Wie heißt du?</div>
+  <input class="name-input" id="name-input" type="text" placeholder="Dein Name..." maxlength="20">
+  <button class="name-btn" onclick="startApp()">Los geht's! 🎉</button>
+  <div class="name-hint">Alle Freunde öffnen denselben Link – eure Votes werden automatisch zusammengeführt!</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <header>
+    <div class="header-top">
+      <div class="logo">🎤 ESC 2026</div>
+      <div class="header-user" id="header-user"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('vote', this)">🗳️ Abstimmen</button>
+      <button class="tab" onclick="showTab('ranking', this)">🏆 Ranking</button>
+      <button class="tab" onclick="showTab('friends', this)">👥 Freunde</button>
+    </div>
+  </header>
+
+  <!-- VOTE PANEL -->
+  <div class="panel active" id="panel-vote">
+    <div class="progress-box">
+      <div class="progress-text" id="progress-text">Bewertet: 0 / 25 Ländern</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div id="countries-list"></div>
+    <button class="submit-btn" id="submit-btn" onclick="submitVotes()">✅ Votes mit Freunden teilen</button>
+    <div class="status-msg" id="vote-status"></div>
+    <div class="sync-note" id="vote-sync"></div>
+  </div>
+
+  <!-- RANKING PANEL -->
+  <div class="panel" id="panel-ranking">
+    <div class="section-title">🏆 Gruppen-Ranking</div>
+    <div class="section-sub" id="ranking-sub">Wird geladen...</div>
+    <div id="ranking-list"></div>
+    <button class="refresh-btn" onclick="loadData()">🔄 Aktualisieren</button>
+
+    <div class="final-section">
+      <div class="final-title">🎯 Offizielles ESC-Ergebnis</div>
+      <div class="final-sub">Nach der Show: Trag das offizielle Top-10 ein – dann seht ihr, wer am nächsten lag!</div>
+      <div id="final-content">
+        <button class="open-final-btn" onclick="showFinalInput()">Ergebnis eintragen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIENDS PANEL -->
+  <div class="panel" id="panel-friends">
+    <div class="section-title">👥 Freunde</div>
+    <div class="section-sub" id="friends-sub">Wird geladen...</div>
+    <div id="friends-list"></div>
+    <div class="leaderboard" id="leaderboard" style="display:none"></div>
+    <div style="margin-top:16px; display:flex; gap:10px; align-items:center;">
+      <button class="refresh-btn" onclick="loadData()">🔄 Aktualisieren</button>
+      <span class="sync-note" id="friends-sync"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG – jsonbin.io
+// ============================================================
+// We'll create a new bin on first use and store the bin ID in localStorage
+const JSONBIN_API = "https://api.jsonbin.io/v3";
+// We use a public (no auth) bin – anyone with the bin ID can read/write
+// The bin ID gets stored in the URL hash so all friends share it
+
+const COUNTRIES = [
+  { id:"al", flag:"🇦🇱", country:"Albanien",     artist:"Alis",                          song:"Nân" },
+  { id:"am", flag:"🇦🇲", country:"Armenien",     artist:"SIMÓN",                         song:"Paloma Rumba" },
+  { id:"au", flag:"🇦🇺", country:"Australien",   artist:"Delta Goodrem",                 song:"Eclipse" },
+  { id:"at", flag:"🇦🇹", country:"Österreich",   artist:"COSMÓ",                         song:"Tanzschuh" },
+  { id:"az", flag:"🇦🇿", country:"Aserbaidschan",artist:"Mamagama",                       song:"Run Away" },
+  { id:"be", flag:"🇧🇪", country:"Belgien",      artist:"Essyla",                        song:"Libre" },
+  { id:"bg", flag:"🇧🇬", country:"Bulgarien",    artist:"Dara",                          song:"Bangaranga" },
+  { id:"hr", flag:"🇭🇷", country:"Kroatien",     artist:"Marko Bošnjak",                 song:"Poison Cake" },
+  { id:"cy", flag:"🇨🇾", country:"Zypern",       artist:"Theo Evan",                     song:"Pulse" },
+  { id:"dk", flag:"🇩🇰", country:"Dänemark",     artist:"Søren Torpegaard Lund",         song:"Før vi går hjem" },
+  { id:"ee", flag:"🇪🇪", country:"Estland",      artist:"Vanilla Ninja",                 song:"Sings the Blues" },
+  { id:"fi", flag:"🇫🇮", country:"Finnland",     artist:"Linda Lampenius & Pete Parkkonen", song:"Liekinheitin" },
+  { id:"fr", flag:"🇫🇷", country:"Frankreich",   artist:"Monroe",                        song:"Regarde !" },
+  { id:"ge", flag:"🇬🇪", country:"Georgien",     artist:"Bzikebi",                       song:"Tsitsinatela" },
+  { id:"de", flag:"🇩🇪", country:"Deutschland",  artist:"Abor & Tynna",                  song:"Baller" },
+  { id:"gr", flag:"🇬🇷", country:"Griechenland", artist:"FELICIA",                       song:"Asteraki Mou" },
+  { id:"il", flag:"🇮🇱", country:"Israel",       artist:"Yuval Raphael",                 song:"New Day Will Rise" },
+  { id:"it", flag:"🇮🇹", country:"Italien",      artist:"Lucio Corsi",                   song:"Volevo essere un duro" },
+  { id:"lt", flag:"🇱🇹", country:"Litauen",      artist:"Katažyna",                      song:"Tavo akys" },
+  { id:"md", flag:"🇲🇩", country:"Moldawien",    artist:"Satoshi",                       song:"Viva, Moldova!" },
+  { id:"no", flag:"🇳🇴", country:"Norwegen",     artist:"JONAS LOVV",                    song:"Heartbeat" },
+  { id:"pl", flag:"🇵🇱", country:"Polen",        artist:"ALICJA",                        song:"All For You" },
+  { id:"sm", flag:"🇸🇲", country:"San Marino",   artist:"Senhit",                        song:"Fiesta" },
+  { id:"ch", flag:"🇨🇭", country:"Schweiz",      artist:"Zoë Më",                        song:"Voyage" },
+  { id:"gb", flag:"🇬🇧", country:"Großbritannien",artist:"Remember Monday",              song:"What the Hell Just Happened?" },
+];
+
+const SCORE_OPTIONS = [1,2,3,4,5,6,7,8,10,12];
+const SCORE_LABELS = {12:"⭐ Douze Points!",10:"Fantastisch",8:"Super",7:"Sehr gut",6:"Gut",5:"Ok+",4:"Ok",3:"Naja",2:"Schwach",1:"💀 Null Points"};
+
+let userName = "";
+let myVotes = {};
+let binId = null;
+let allData = { votes: {}, finalResult: null };
+let finalRanking = [];
+let finalInputOpen = false;
+
+// ============================================================
+// JSONBIN HELPERS
+// ============================================================
+async function createBin() {
+  const res = await fetch(`${JSONBIN_API}/b`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Bin-Private": "false" },
+    body: JSON.stringify({ votes: {}, finalResult: null })
+  });
+  const data = await res.json();
+  return data.metadata.id;
+}
+
+async function readBin(id) {
+  const res = await fetch(`${JSONBIN_API}/b/${id}/latest`, {
+    headers: { "X-Bin-Meta": "false" }
+  });
+  return await res.json();
+}
+
+async function writeBin(id, data) {
+  const res = await fetch(`${JSONBIN_API}/b/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  return await res.json();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = () => {
+  // Check URL hash for existing bin
+  const hash = window.location.hash.replace("#", "");
+  if (hash && hash.length > 10) {
+    binId = hash;
+  }
+  // Prefill name if saved
+  const saved = localStorage.getItem("esc_name");
+  if (saved) document.getElementById("name-input").value = saved;
+  document.getElementById("name-input").addEventListener("keydown", e => { if(e.key==="Enter") startApp(); });
+};
+
+async function startApp() {
+  const input = document.getElementById("name-input").value.trim();
+  if (!input) { alert("Bitte gib deinen Namen ein!"); return; }
+  userName = input;
+  localStorage.setItem("esc_name", userName);
+
+  // Load existing votes from localStorage
+  const saved = localStorage.getItem("esc_votes");
+  if (saved) myVotes = JSON.parse(saved);
+
+  // Show app
+  document.getElementById("name-screen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("header-user").textContent = userName;
+
+  // Init or load bin
+  const statusEl = document.getElementById("vote-status");
+  showStatus("loading", "⏳ Verbinde mit dem Gruppen-Speicher...");
+
+  try {
+    if (!binId) {
+      binId = await createBin();
+      window.location.hash = binId;
+    }
+    await loadData();
+    showStatus("success", "✅ Verbunden! Deine Freunde können jetzt denselben Link öffnen.");
+    setTimeout(() => hideStatus(), 4000);
+  } catch(e) {
+    showStatus("error", "⚠️ Kein Internet oder Verbindungsproblem. Versuche es nochmal.");
+  }
+
+  renderCountries();
+  updateProgress();
+}
+
+// ============================================================
+// DATA LOADING
+// ============================================================
+async function loadData() {
+  try {
+    allData = await readBin(binId);
+    renderRanking();
+    renderFriends();
+    const now = new Date().toLocaleTimeString("de-DE");
+    document.getElementById("vote-sync").textContent = `Zuletzt aktualisiert: ${now}`;
+    document.getElementById("friends-sync").textContent = `Sync: ${now}`;
+  } catch(e) {
+    console.error("Load error:", e);
+  }
+}
+
+// Auto-refresh every 10 seconds
+setInterval(() => { if(binId) loadData(); }, 10000);
+
+// ============================================================
+// VOTE PANEL
+// ============================================================
+function renderCountries() {
+  const list = document.getElementById("countries-list");
+  list.innerHTML = COUNTRIES.map(c => `
+    <div class="country-card ${myVotes[c.id] ? 'voted' : ''}" id="card-${c.id}">
+      <div class="country-top">
+        <div class="flag">${c.flag}</div>
+        <div class="country-info">
+          <div class="country-name">${c.country}</div>
+          <div class="artist-name">${c.artist}</div>
+          <div class="song-name">„${c.song}"</div>
+        </div>
+        <div class="my-score" id="badge-${c.id}" style="display:${myVotes[c.id]?'block':'none'}">${myVotes[c.id]||''}p</div>
+      </div>
+      <div class="score-row">
+        ${SCORE_OPTIONS.map(pts => `
+          <button class="score-btn ${myVotes[c.id]===pts?'active':''}" 
+                  id="btn-${c.id}-${pts}"
+                  onclick="vote('${c.id}', ${pts})">
+            ${pts}
+          </button>
+        `).join("")}
+      </div>
+      <div class="pts-label" id="label-${c.id}" style="display:${myVotes[c.id]?'block':'none'}">
+        ${SCORE_LABELS[myVotes[c.id]]||''}
+      </div>
+    </div>
+  `).join("");
+}
+
+function vote(countryId, pts) {
+  myVotes[countryId] = pts;
+  localStorage.setItem("esc_votes", JSON.stringify(myVotes));
+  // Update UI
+  SCORE_OPTIONS.forEach(p => {
+    const btn = document.getElementById(`btn-${countryId}-${p}`);
+    if(btn) btn.className = `score-btn ${p===pts?'active':''}`;
+  });
+  const badge = document.getElementById(`badge-${countryId}`);
+  if(badge) { badge.textContent = pts+"p"; badge.style.display="block"; }
+  const label = document.getElementById(`label-${countryId}`);
+  if(label) { label.textContent = SCORE_LABELS[pts]||""; label.style.display="block"; }
+  const card = document.getElementById(`card-${countryId}`);
+  if(card) card.className = "country-card voted";
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(myVotes).length;
+  const pct = (count / COUNTRIES.length * 100).toFixed(0);
+  document.getElementById("progress-text").textContent = `Bewertet: ${count} / ${COUNTRIES.length} Ländern`;
+  document.getElementById("progress-fill").style.width = pct + "%";
+}
+
+async function submitVotes() {
+  const btn = document.getElementById("submit-btn");
+  if(Object.keys(myVotes).length === 0) {
+    showStatus("error", "Bewerte erst ein paar Länder!"); return;
+  }
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Wird gespeichert...';
+  showStatus("loading", "⏳ Votes werden geteilt...");
+  try {
+    const fresh = await readBin(binId);
+    fresh.votes = fresh.votes || {};
+    fresh.votes[userName] = { votes: myVotes, updated: Date.now() };
+    await writeBin(binId, fresh);
+    allData = fresh;
+    renderRanking();
+    renderFriends();
+    showStatus("success", `✅ Votes geteilt! ${Object.keys(myVotes).length} Länder bewertet.`);
+    btn.innerHTML = "✅ Votes erneut teilen";
+  } catch(e) {
+    showStatus("error", "⚠️ Fehler beim Speichern. Versuche es nochmal.");
+    btn.innerHTML = "✅ Votes mit Freunden teilen";
+  }
+  btn.disabled = false;
+}
+
+function showStatus(type, msg) {
+  const el = document.getElementById("vote-status");
+  el.className = `status-msg ${type}`;
+  el.innerHTML = msg;
+  el.style.display = "block";
+}
+function hideStatus() {
+  document.getElementById("vote-status").style.display = "none";
+}
+
+// ============================================================
+// RANKING PANEL
+// ============================================================
+function renderRanking() {
+  const votes = allData.votes || {};
+  const voterCount = Object.keys(votes).length;
+  document.getElementById("ranking-sub").textContent =
+    `${voterCount} Teilnehmer haben abgestimmt · Auto-Update alle 10s`;
+
+  const scores = COUNTRIES.map(c => {
+    let total = 0, voters = 0;
+    Object.values(votes).forEach(v => {
+      if(v.votes && v.votes[c.id] !== undefined) { total += v.votes[c.id]; voters++; }
+    });
+    return { ...c, total, voters };
+  }).sort((a,b) => b.total - a.total);
+
+  const medals = ["🥇","🥈","🥉"];
+  document.getElementById("ranking-list").innerHTML = scores.map((c, i) => `
+    <div class="rank-row">
+      <div class="rank-pos ${i<3?'top3':''}">${medals[i]||'#'+(i+1)}</div>
+      <div class="rank-flag">${c.flag}</div>
+      <div class="rank-info">
+        <div class="rank-country">${c.country}</div>
+        <div class="rank-artist">${c.artist}</div>
+      </div>
+      <div class="rank-scores">
+        <div class="rank-pts">${c.total}p</div>
+        <div class="rank-voters">${c.voters} 👤</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Render final result if exists
+  if(allData.finalResult) {
+    renderFinalResultDisplay();
+  }
+}
+
+// ============================================================
+// FINAL RESULT
+// ============================================================
+function showFinalInput() {
+  finalRanking = [];
+  finalInputOpen = true;
+  renderFinalInput();
+}
+
+function renderFinalInput() {
+  const remaining = COUNTRIES.filter(c => !finalRanking.includes(c.id));
+  const html = `
+    <p style="font-size:13px;color:var(--sub);margin-bottom:10px;">Platz 1 zuerst – klick auf die Länder:</p>
+    <div class="final-picker" id="final-list">
+      ${finalRanking.map((id, i) => {
+        const c = COUNTRIES.find(x=>x.id===id);
+        return `<div class="final-item">
+          <span class="final-rank">#${i+1}</span>
+          <span>${c.flag} ${c.country}</span>
+          <button class="remove-btn" onclick="removeFinal('${id}')">✕</button>
+        </div>`;
+      }).join("")}
+    </div>
+    ${finalRanking.length < 10 ? `
+      <p style="font-size:12px;color:var(--sub);margin:10px 0 6px;">Noch ${10-finalRanking.length} auswählen:</p>
+      <div class="picker-grid">
+        ${remaining.map(c=>`<button class="picker-btn" onclick="addFinal('${c.id}')">${c.flag} ${c.country}</button>`).join("")}
+      </div>
+    ` : `<button class="final-save-btn" onclick="saveFinalResult()">✅ Top-10 für alle speichern</button>`}
+  `;
+  document.getElementById("final-content").innerHTML = html;
+}
+
+function addFinal(id) { if(finalRanking.length<10) { finalRanking.push(id); renderFinalInput(); } }
+function removeFinal(id) { finalRanking = finalRanking.filter(x=>x!==id); renderFinalInput(); }
+
+async function saveFinalResult() {
+  try {
+    const fresh = await readBin(binId);
+    fresh.finalResult = { ranking: finalRanking, updated: Date.now() };
+    await writeBin(binId, fresh);
+    allData = fresh;
+    renderRanking();
+    renderFriends();
+    renderFinalResultDisplay();
+  } catch(e) { alert("Fehler beim Speichern!"); }
+}
+
+function renderFinalResultDisplay() {
+  if(!allData.finalResult) return;
+  const ranking = allData.finalResult.ranking;
+  const medals = ["🥇","🥈","🥉","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"];
+  document.getElementById("final-content").innerHTML = `
+    <p style="color:#4caf50;font-weight:800;margin-bottom:10px;">✅ Offizielles Top-10 eingetragen!</p>
+    <div class="final-result-display">
+      ${ranking.map((id,i)=>{
+        const c=COUNTRIES.find(x=>x.id===id);
+        return `<div class="final-result-item">${medals[i]||''} ${c?c.flag+' '+c.country:id}</div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+// ============================================================
+// FRIENDS PANEL
+// ============================================================
+function computeAccuracy(userVotes, finalRanking) {
+  if(!finalRanking || !userVotes) return null;
+  let score = 0;
+  finalRanking.forEach((id, idx) => {
+    const userPts = userVotes[id] || 0;
+    const officialPts = SCORE_OPTIONS[Math.min(idx, SCORE_OPTIONS.length-1)];
+    if(userPts === SCORE_OPTIONS[SCORE_OPTIONS.length-1-idx]) score += 2;
+    else if(Math.abs(userPts - officialPts) <= 2) score += 1;
+  });
+  return score;
+}
+
+function renderFriends() {
+  const votes = allData.votes || {};
+  const users = Object.entries(votes);
+  const finalRanking = allData.finalResult ? allData.finalResult.ranking : null;
+
+  document.getElementById("friends-sub").textContent =
+    users.length === 0 ? "Noch keine Votes." : `${users.length} Freunde haben abgestimmt`;
+
+  if(users.length === 0) {
+    document.getElementById("friends-list").innerHTML = `
+      <div class="no-data">
+        Noch niemand hat Votes geteilt.<br><br>
+        👉 Schick den Link an deine Freunde:<br>
+        <strong style="color:var(--yellow);word-break:break-all;">${window.location.href}</strong>
+      </div>`;
+    document.getElementById("leaderboard").style.display = "none";
+    return;
+  }
+
+  document.getElementById("friends-list").innerHTML = users.map(([name, data]) => {
+    const vCount = Object.keys(data.votes||{}).length;
+    const top5 = COUNTRIES
+      .filter(c => data.votes && data.votes[c.id])
+      .sort((a,b)=>(data.votes[b.id]||0)-(data.votes[a.id]||0))
+      .slice(0,5);
+    const isMe = name === userName;
+    const acc = finalRanking ? computeAccuracy(data.votes, finalRanking) : null;
+    return `
+      <div class="friend-card">
+        <div class="friend-header">
+          <div class="friend-avatar">${name[0].toUpperCase()}</div>
+          <div>
+            <div class="friend-name">${name}${isMe?' (du)':''}</div>
+            <div class="friend-meta">${vCount} Länder bewertet</div>
+          </div>
+          ${acc !== null ? `<div style="margin-left:auto;text-align:center"><div style="font-size:20px;font-weight:900;color:var(--yellow)">${acc}</div><div style="font-size:10px;color:var(--sub)">Punkte</div></div>` : ''}
+        </div>
+        <div class="friend-badges">
+          ${top5.map(c=>`<span class="friend-badge">${c.flag} ${data.votes[c.id]}p</span>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Leaderboard
+  if(finalRanking) {
+    const sorted = users
+      .map(([name, data]) => ({ name, score: computeAccuracy(data.votes, finalRanking) }))
+      .sort((a,b)=>b.score-a.score);
+    const medals = ["🥇","🥈","🥉"];
+    document.getElementById("leaderboard").style.display = "block";
+    document.getElementById("leaderboard").innerHTML = `
+      <div class="lb-title">🏅 Wer lag am nächsten?</div>
+      ${sorted.map((u,i)=>`
+        <div class="lb-row">
+          <div class="lb-medal">${medals[i]||'#'+(i+1)}</div>
+          <div class="lb-name">${u.name}</div>
+          <div class="lb-score">${u.score} Pkt</div>
+        </div>
+      `).join("")}
+    `;
+  }
+}
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+function showTab(name, el) {
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("panel-"+name).classList.add("active");
+  el.classList.add("active");
+  if(name === "ranking" || name === "friends") loadData();
+}
+</script>
+</body>
+</html>
