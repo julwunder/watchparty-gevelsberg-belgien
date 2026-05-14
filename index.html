@@ -7,125 +7,124 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --blue: #003DA5; --yellow: #FFD700; --accent: #e040fb;
-    --dark: #08081a; --card: #12122a; --card2: #1a1a38;
-    --text: #eef; --sub: #8899bb;
+    --blue:#003DA5;--yellow:#FFD700;--accent:#e040fb;
+    --dark:#08081a;--card:#12122a;--card2:#1a1a38;--text:#eef;--sub:#8899bb;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--dark); color: var(--text); font-family: 'Nunito', sans-serif; max-width: 500px; margin: 0 auto; min-height: 100vh; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--dark);color:var(--text);font-family:'Nunito',sans-serif;max-width:500px;margin:0 auto;min-height:100vh;}
 
-  /* ── NAME SCREEN ── */
-  #name-screen { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:32px; text-align:center; background:linear-gradient(160deg,#001a6e,#08081a); }
-  .emoji { font-size:60px; margin-bottom:16px; animation:bounce 1.5s infinite; }
+  /* NAME */
+  #name-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px;text-align:center;background:linear-gradient(160deg,#001a6e,#08081a);}
+  .emoji{font-size:60px;margin-bottom:16px;animation:bounce 1.5s infinite;}
   @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .big-title { font-family:'Bebas Neue',sans-serif; font-size:38px; color:var(--yellow); letter-spacing:2px; margin-bottom:4px; }
-  .sub { color:var(--sub); font-size:15px; margin-bottom:32px; }
-  .label { color:#fff; font-size:18px; font-weight:700; margin-bottom:12px; }
-  .text-input { width:100%; max-width:300px; padding:14px 18px; border-radius:14px; border:2px solid var(--yellow); background:#1a1a35; color:#fff; font-size:18px; font-family:'Nunito',sans-serif; outline:none; text-align:center; margin-bottom:16px; }
-  .yellow-btn { background:var(--yellow); color:#000; border:none; border-radius:14px; padding:14px 36px; font-size:17px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
-  .hint { color:var(--sub); font-size:13px; max-width:280px; line-height:1.6; margin-top:20px; }
+  .big-title{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--yellow);letter-spacing:2px;margin-bottom:4px;}
+  .sub{color:var(--sub);font-size:15px;margin-bottom:32px;}
+  .lbl{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .txt-inp{width:100%;max-width:300px;padding:14px 18px;border-radius:14px;border:2px solid var(--yellow);background:#1a1a35;color:#fff;font-size:18px;font-family:'Nunito',sans-serif;outline:none;text-align:center;margin-bottom:16px;}
+  .ybtn{background:var(--yellow);color:#000;border:none;border-radius:14px;padding:14px 36px;font-size:17px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+  .hint{color:var(--sub);font-size:13px;max-width:280px;line-height:1.6;margin-top:20px;}
 
-  /* ── SETUP SCREEN ── */
-  #setup-screen { display:none; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:24px; text-align:center; background:linear-gradient(160deg,#001a6e,#08081a); }
-  .setup-title { font-family:'Bebas Neue',sans-serif; font-size:26px; color:var(--yellow); margin-bottom:16px; }
-  .steps { background:var(--card); border-radius:16px; padding:18px; width:100%; max-width:400px; text-align:left; margin-bottom:20px; }
-  .step { display:flex; gap:12px; margin-bottom:14px; align-items:flex-start; }
-  .step:last-child { margin-bottom:0; }
-  .step-num { background:var(--yellow); color:#000; border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; flex-shrink:0; margin-top:2px; }
-  .step-text { font-size:13px; line-height:1.6; color:#ccd; }
-  .step-text a { color:var(--yellow); }
-  .step-text code { background:#222; padding:2px 5px; border-radius:4px; font-size:11px; color:#fff; word-break:break-all; }
-  .row { display:flex; gap:8px; width:100%; max-width:400px; }
-  .url-input { flex:1; padding:12px 14px; border-radius:12px; border:2px solid var(--yellow); background:#1a1a35; color:#fff; font-size:14px; font-family:'Nunito',sans-serif; outline:none; }
-  .connect-btn { background:var(--yellow); color:#000; border:none; border-radius:12px; padding:12px 16px; font-size:14px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; white-space:nowrap; }
-  .divider { color:var(--sub); margin:14px 0; font-size:13px; }
-  .ghost-btn { background:transparent; border:2px solid var(--accent); color:var(--accent); border-radius:12px; padding:12px 20px; font-size:14px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; width:100%; max-width:400px; }
-  .msg { text-align:center; padding:10px; border-radius:10px; font-size:14px; font-weight:700; margin-top:10px; display:none; width:100%; max-width:400px; }
-  .msg.ok { background:#0d3320; color:#4caf50; display:block; }
-  .msg.err { background:#330d0d; color:#f44; display:block; }
-  .msg.load { background:#0d1a33; color:#aad; display:block; }
+  /* SETUP */
+  #setup-screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;background:linear-gradient(160deg,#001a6e,#08081a);}
+  .stitle{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--yellow);margin-bottom:16px;}
+  .steps{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:400px;text-align:left;margin-bottom:20px;}
+  .step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
+  .step:last-child{margin-bottom:0;}
+  .snum{background:var(--yellow);color:#000;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;margin-top:2px;}
+  .stxt{font-size:13px;line-height:1.6;color:#ccd;}
+  .stxt a{color:var(--yellow);}
+  .stxt code{background:#222;padding:2px 5px;border-radius:4px;font-size:11px;color:#fff;word-break:break-all;}
+  .row{display:flex;gap:8px;width:100%;max-width:400px;}
+  .url-inp{flex:1;padding:12px 14px;border-radius:12px;border:2px solid var(--yellow);background:#1a1a35;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;outline:none;}
+  .cbtn{background:var(--yellow);color:#000;border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+  .divider{color:var(--sub);margin:14px 0;font-size:13px;}
+  .ghost{background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:12px;padding:12px 20px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;width:100%;max-width:400px;}
+  .msg{text-align:center;padding:10px;border-radius:10px;font-size:14px;font-weight:700;margin-top:10px;display:none;width:100%;max-width:400px;}
+  .msg.ok{background:#0d3320;color:#4caf50;display:block;}
+  .msg.err{background:#330d0d;color:#f44;display:block;}
+  .msg.load{background:#0d1a33;color:#aad;display:block;}
 
-  /* ── APP SHELL ── */
-  #app { display:none; }
-  header { background:var(--blue); padding:12px 16px 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px #0009; }
-  .hdr-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-  .logo { font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--yellow); letter-spacing:2px; }
-  .hdr-name { font-size:11px; color:#aaccee; }
-  .tabs { display:flex; }
-  .tab { flex:1; background:transparent; border:none; color:#99aabb; padding:9px 4px; cursor:pointer; border-bottom:3px solid transparent; font-size:13px; font-weight:700; font-family:'Nunito',sans-serif; }
-  .tab.active { color:var(--yellow); border-bottom-color:var(--yellow); }
-  .panel { display:none; padding:14px 12px 90px; }
-  .panel.active { display:block; }
+  /* APP */
+  #app{display:none;}
+  header{background:var(--blue);padding:12px 16px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px #0009;}
+  .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--yellow);letter-spacing:2px;}
+  .hname{font-size:11px;color:#aaccee;}
+  .tabs{display:flex;}
+  .tab{flex:1;background:transparent;border:none;color:#99aabb;padding:9px 4px;cursor:pointer;border-bottom:3px solid transparent;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;}
+  .tab.active{color:var(--yellow);border-bottom-color:var(--yellow);}
+  .panel{display:none;padding:14px 12px 90px;}
+  .panel.active{display:block;}
 
-  /* ── VOTE TAB ── */
-  .prog-box { background:var(--card); border-radius:12px; padding:10px 14px; margin-bottom:14px; }
-  .prog-txt { font-size:13px; color:var(--sub); margin-bottom:6px; }
-  .prog-bar { background:#222; border-radius:8px; height:8px; overflow:hidden; }
-  .prog-fill { background:linear-gradient(90deg,var(--blue),var(--yellow)); height:8px; border-radius:8px; transition:width .4s; width:0%; }
-  .ccard { background:var(--card); border-radius:14px; padding:12px; margin-bottom:10px; border:1px solid #1e1e40; }
-  .ccard.voted { border-color:#ffd70044; }
-  .ctop { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
-  .flag { font-size:30px; line-height:1; }
-  .cinfo { flex:1; }
-  .cname { font-weight:800; font-size:15px; }
-  .aname { font-size:13px; color:var(--sub); margin-top:2px; }
-  .sname { font-size:12px; color:var(--yellow); margin-top:2px; font-style:italic; }
-  .badge { background:var(--yellow); color:#000; border-radius:8px; padding:3px 10px; font-weight:900; font-size:14px; align-self:flex-start; display:none; }
-  .srow { display:flex; flex-wrap:wrap; gap:5px; }
-  .sbtn { background:var(--card2); border:1px solid #2a2a50; color:#ccc; border-radius:8px; padding:6px 9px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; min-width:36px; }
-  .sbtn.on { background:var(--yellow); color:#000; border-color:var(--yellow); }
-  .plbl { font-size:11px; color:var(--accent); margin-top:6px; font-weight:700; display:none; }
-  .big-btn { background:linear-gradient(90deg,var(--blue),#6a00cc); color:#fff; border:none; border-radius:14px; padding:15px; font-size:16px; font-weight:800; cursor:pointer; width:100%; margin-top:16px; font-family:'Nunito',sans-serif; }
-  .big-btn:disabled { opacity:.5; cursor:not-allowed; }
-  .sync { font-size:11px; color:#445566; margin-top:8px; display:block; text-align:center; }
+  /* VOTE */
+  .pbox{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:14px;}
+  .ptxt{font-size:13px;color:var(--sub);margin-bottom:6px;}
+  .pbar{background:#222;border-radius:8px;height:8px;overflow:hidden;}
+  .pfill{background:linear-gradient(90deg,var(--blue),var(--yellow));height:8px;border-radius:8px;transition:width .4s;width:0%;}
+  .cc{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #1e1e40;}
+  .cc.voted{border-color:#ffd70044;}
+  .ctop{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .flag{font-size:30px;line-height:1;}
+  .ci{flex:1;}
+  .cn{font-weight:800;font-size:15px;}
+  .an{font-size:13px;color:var(--sub);margin-top:2px;}
+  .sn{font-size:12px;color:var(--yellow);margin-top:2px;font-style:italic;}
+  .bdg{background:var(--yellow);color:#000;border-radius:8px;padding:3px 10px;font-weight:900;font-size:14px;align-self:flex-start;display:none;}
+  .srow{display:flex;flex-wrap:wrap;gap:5px;}
+  .sb{background:var(--card2);border:1px solid #2a2a50;color:#ccc;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;min-width:36px;}
+  .sb.on{background:var(--yellow);color:#000;border-color:var(--yellow);}
+  .pl{font-size:11px;color:var(--accent);margin-top:6px;font-weight:700;display:none;}
+  .bigbtn{background:linear-gradient(90deg,var(--blue),#6a00cc);color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:16px;font-family:'Nunito',sans-serif;}
+  .bigbtn:disabled{opacity:.5;cursor:not-allowed;}
+  .sync{font-size:11px;color:#445566;margin-top:8px;display:block;text-align:center;}
 
-  /* ── RANKING TAB ── */
-  .sec-title { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--yellow); letter-spacing:1px; margin-bottom:4px; }
-  .sec-sub { font-size:13px; color:var(--sub); margin-bottom:14px; }
-  .share-box { background:#0a1a3a; border:1px solid var(--blue); border-radius:14px; padding:14px; margin-bottom:16px; }
-  .share-lbl { font-size:12px; color:var(--sub); margin-bottom:6px; }
-  .share-link { font-size:12px; color:var(--yellow); word-break:break-all; font-weight:700; background:#0d0d2a; padding:8px 12px; border-radius:8px; display:block; margin-bottom:8px; }
-  .copy-btn { background:var(--yellow); color:#000; border:none; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
-  .rrow { display:flex; align-items:center; gap:10px; background:var(--card); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
-  .rpos { font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--yellow); min-width:36px; }
-  .rflag { font-size:24px; }
-  .rinfo { flex:1; }
-  .rcountry { font-weight:800; font-size:14px; }
-  .rartist { font-size:11px; color:var(--sub); }
-  .rpts { font-weight:900; font-size:18px; color:var(--yellow); text-align:right; }
-  .rvoters { font-size:11px; color:#556; text-align:right; }
-  .refresh-btn { background:var(--card); border:1px solid #333; color:#aad; border-radius:10px; padding:10px 18px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; margin-top:12px; }
-  .final-sec { background:#180030; border-radius:16px; padding:16px; margin-top:24px; }
-  .final-title { font-size:16px; font-weight:800; color:var(--accent); margin-bottom:6px; }
-  .final-sub-txt { font-size:13px; color:var(--sub); margin-bottom:14px; line-height:1.5; }
-  .final-item { display:flex; align-items:center; gap:8px; background:#110022; border-radius:8px; padding:8px 10px; margin-bottom:6px; }
-  .frank { color:var(--yellow); font-weight:800; min-width:28px; font-size:14px; }
-  .rm-btn { margin-left:auto; background:transparent; border:none; color:#f44; cursor:pointer; font-size:16px; }
-  .picker { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .pk-btn { background:var(--card2); border:1px solid #e040fb44; color:#ccc; border-radius:8px; padding:5px 10px; font-size:12px; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; }
-  .accent-btn { background:var(--accent); color:#fff; border:none; border-radius:12px; padding:12px; width:100%; font-size:15px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; margin-top:12px; }
-  .sm-accent-btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:14px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
-  .final-ri { font-size:13px; color:#ccc; padding:4px 0; }
+  /* RANKING */
+  .sectitle{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--yellow);letter-spacing:1px;margin-bottom:4px;}
+  .secsub{font-size:13px;color:var(--sub);margin-bottom:14px;}
+  .sharebox{background:#0a1a3a;border:1px solid var(--blue);border-radius:14px;padding:14px;margin-bottom:16px;}
+  .sharelbl{font-size:12px;color:var(--sub);margin-bottom:6px;}
+  .sharelink{font-size:12px;color:var(--yellow);word-break:break-all;font-weight:700;background:#0d0d2a;padding:8px 12px;border-radius:8px;display:block;margin-bottom:8px;}
+  .copybtn{background:var(--yellow);color:#000;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+  .rrow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .rpos{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--yellow);min-width:36px;}
+  .rflag{font-size:24px;}
+  .rinfo{flex:1;}
+  .rcn{font-weight:800;font-size:14px;}
+  .ran{font-size:11px;color:var(--sub);}
+  .rpts{font-weight:900;font-size:18px;color:var(--yellow);text-align:right;}
+  .rvt{font-size:11px;color:#556;text-align:right;}
+  .refbtn{background:var(--card);border:1px solid #333;color:#aad;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:12px;}
+  .fsec{background:#180030;border-radius:16px;padding:16px;margin-top:24px;}
+  .ftitle{font-size:16px;font-weight:800;color:var(--accent);margin-bottom:6px;}
+  .fsub{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.5;}
+  .fitem{display:flex;align-items:center;gap:8px;background:#110022;border-radius:8px;padding:8px 10px;margin-bottom:6px;}
+  .frank{color:var(--yellow);font-weight:800;min-width:28px;font-size:14px;}
+  .rmbtn{margin-left:auto;background:transparent;border:none;color:#f44;cursor:pointer;font-size:16px;}
+  .picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .pkbtn{background:var(--card2);border:1px solid #e040fb44;color:#ccc;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;}
+  .accbtn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px;width:100%;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:12px;}
+  .smaccbtn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+  .fri{font-size:13px;color:#ccc;padding:4px 0;}
 
-  /* ── FRIENDS TAB ── */
-  .fcard { background:var(--card); border-radius:14px; padding:12px; margin-bottom:10px; }
-  .fhdr { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-  .favatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--accent)); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; flex-shrink:0; }
-  .fname { font-weight:800; font-size:15px; }
-  .fmeta { font-size:12px; color:var(--sub); }
-  .fbadges { display:flex; flex-wrap:wrap; gap:5px; }
-  .fbadge { background:var(--card2); border-radius:8px; padding:3px 8px; font-size:12px; }
-  .no-data { text-align:center; color:var(--sub); padding:30px 20px; font-size:15px; line-height:1.8; }
-  .lb { background:#0d001f; border-radius:16px; padding:16px; margin-top:20px; }
-  .lb-title { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--yellow); margin-bottom:12px; }
-  .lb-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #1a1a35; }
-  .lb-medal { font-size:20px; min-width:32px; }
-  .lb-name { flex:1; font-weight:700; }
-  .lb-score { color:var(--yellow); font-weight:900; font-size:16px; }
+  /* FRIENDS */
+  .fc{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;}
+  .fh{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .fav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;}
+  .fn{font-weight:800;font-size:15px;}
+  .fm{font-size:12px;color:var(--sub);}
+  .fbdgs{display:flex;flex-wrap:wrap;gap:5px;}
+  .fb{background:var(--card2);border-radius:8px;padding:3px 8px;font-size:12px;}
+  .nodata{text-align:center;color:var(--sub);padding:30px 20px;font-size:15px;line-height:1.8;}
+  .lb{background:#0d001f;border-radius:16px;padding:16px;margin-top:20px;}
+  .lbtitle{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--yellow);margin-bottom:12px;}
+  .lbrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a1a35;}
+  .lbm{font-size:20px;min-width:32px;}
+  .lbn{flex:1;font-weight:700;}
+  .lbs{color:var(--yellow);font-weight:900;font-size:16px;}
 
-  .dot { display:inline-block; width:8px; height:8px; background:#4caf50; border-radius:50%; margin-right:5px; animation:pulse 1.5s infinite; }
+  .dot{display:inline-block;width:8px;height:8px;background:#4caf50;border-radius:50%;margin-right:5px;animation:pulse 1.5s infinite;}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-  .sp { display:inline-block; width:15px; height:15px; border:2px solid #fff4; border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; margin-right:6px; }
+  .sp{display:inline-block;width:15px;height:15px;border:2px solid #fff4;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;}
   @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -136,45 +135,44 @@
   <div class="emoji">🎤</div>
   <div class="big-title">ESC 2026 Party</div>
   <div class="sub">Wien · Finale · 16. Mai 2026</div>
-  <div class="label">Wie heißt du?</div>
-  <input class="text-input" id="name-inp" type="text" placeholder="Dein Name..." maxlength="20">
-  <button class="yellow-btn" onclick="goSetup()">Weiter →</button>
+  <div class="lbl">Wie heißt du?</div>
+  <input class="txt-inp" id="name-inp" type="text" placeholder="Dein Name..." maxlength="20">
+  <button class="ybtn" onclick="goSetup()">Weiter →</button>
   <div class="hint">Alle Freunde öffnen denselben Link – keine Anmeldung nötig!</div>
 </div>
 
 <!-- SETUP -->
 <div id="setup-screen">
-  <div class="setup-title">🔗 Geteilten Raum einrichten</div>
+  <div class="stitle">🔗 Firebase-URL eingeben</div>
   <div class="steps">
     <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-text">Geh auf <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → <strong>Projekt erstellen</strong> (Name egal) → links <strong>Realtime Database</strong> → <strong>Datenbank erstellen</strong> → <strong>Testmodus</strong>.</div>
+      <div class="snum">1</div>
+      <div class="stxt">Geh auf <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → dein Projekt → <strong>Realtime Database</strong></div>
     </div>
     <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-text">Kopiere die angezeigte URL. Sie sieht so aus:<br><code>https://meinprojekt-default-rtdb.europe-west1.firebasedatabase.app</code></div>
+      <div class="snum">2</div>
+      <div class="stxt">Kopiere die URL die oben steht, z.B.:<br><code>https://esc-2026-d8804-default-rtdb.europe-west1.firebasedatabase.app</code></div>
     </div>
     <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-text">Füge die URL unten ein und klicke <strong>Verbinden</strong>. Danach bekommst du einen Link für deine Freunde – die müssen nichts einrichten!</div>
+      <div class="snum">3</div>
+      <div class="stxt">Füge sie unten ein und tippe <strong>Verbinden</strong>. Deine Freunde brauchen nichts einzurichten!</div>
     </div>
   </div>
   <div class="row">
-    <input class="url-input" id="db-inp" type="url" placeholder="https://...firebasedatabase.app">
-    <button class="connect-btn" onclick="connectDB()">Verbinden</button>
+    <input class="url-inp" id="db-inp" type="url" placeholder="https://...firebasedatabase.app">
+    <button class="cbtn" onclick="connectDB()">Verbinden</button>
   </div>
   <div class="msg" id="setup-msg"></div>
   <div class="divider">— oder —</div>
-  <button class="ghost-btn" onclick="localMode()">Nur lokal abstimmen (kein Teilen)</button>
-  <div class="hint" style="margin-top:14px">Im lokalen Modus siehst nur du deine Votes.</div>
+  <button class="ghost" onclick="localMode()">Nur lokal (kein Teilen)</button>
 </div>
 
 <!-- APP -->
 <div id="app">
   <header>
-    <div class="hdr-top">
+    <div class="hdr">
       <div class="logo">🎤 ESC 2026 Wien</div>
-      <div class="hdr-name" id="hdr-name"></div>
+      <div class="hname" id="hname"></div>
     </div>
     <div class="tabs">
       <button class="tab active" onclick="showTab('vote',this)">🗳️ Abstimmen</button>
@@ -183,297 +181,291 @@
     </div>
   </header>
 
-  <!-- VOTE -->
   <div class="panel active" id="panel-vote">
-    <div class="prog-box">
-      <div class="prog-txt" id="prog-txt">Bewertet: 0 / 25</div>
-      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="pbox">
+      <div class="ptxt" id="ptxt">Bewertet: 0 / 25</div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
     </div>
     <div id="clist"></div>
-    <button class="big-btn" id="share-btn" onclick="submitVotes()">✅ Votes mit Freunden teilen</button>
-    <div class="msg" id="vote-msg"></div>
-    <span class="sync" id="vote-sync"></span>
+    <button class="bigbtn" id="sharebtn" onclick="submitVotes()">✅ Votes mit Freunden teilen</button>
+    <div class="msg" id="votemsg"></div>
+    <span class="sync" id="vsync"></span>
   </div>
 
-  <!-- RANKING -->
   <div class="panel" id="panel-ranking">
-    <div class="sec-title">🏆 Gruppen-Ranking</div>
-    <div class="sec-sub" id="rank-sub">Wird geladen…</div>
-    <div class="share-box" id="share-box" style="display:none">
-      <div class="share-lbl">👇 Diesen Link an deine Freunde schicken (WhatsApp etc.):</div>
-      <span class="share-link" id="share-link-txt"></span>
-      <button class="copy-btn" onclick="copyLink()">📋 Link kopieren</button>
+    <div class="sectitle">🏆 Gruppen-Ranking</div>
+    <div class="secsub" id="ranksub">Wird geladen…</div>
+    <div class="sharebox" id="sharebox" style="display:none">
+      <div class="sharelbl">👇 Diesen Link in die WhatsApp-Gruppe schicken:</div>
+      <span class="sharelink" id="sharelinktxt"></span>
+      <button class="copybtn" onclick="copyLink()">📋 Link kopieren</button>
     </div>
-    <div id="rank-list"></div>
-    <button class="refresh-btn" onclick="loadData()">🔄 Aktualisieren</button>
-    <div class="final-sec">
-      <div class="final-title">🎯 Offizielles ESC-Ergebnis</div>
-      <div class="final-sub-txt">Nach der Show das Top-10 eintragen – dann seht ihr, wer am nächsten lag!</div>
-      <div id="final-area"><button class="sm-accent-btn" onclick="openFinal()">Ergebnis eintragen</button></div>
+    <div id="ranklist"></div>
+    <button class="refbtn" onclick="loadData()">🔄 Aktualisieren</button>
+    <div class="fsec">
+      <div class="ftitle">🎯 Offizielles ESC-Ergebnis</div>
+      <div class="fsub">Nach der Show Top-10 eintragen – dann seht ihr wer am nächsten lag!</div>
+      <div id="finalarea"><button class="smaccbtn" onclick="openFinal()">Ergebnis eintragen</button></div>
     </div>
   </div>
 
-  <!-- FRIENDS -->
   <div class="panel" id="panel-friends">
-    <div class="sec-title">👥 Freunde</div>
-    <div class="sec-sub" id="friends-sub">Wird geladen…</div>
+    <div class="sectitle">👥 Freunde</div>
+    <div class="secsub" id="friendssub">Wird geladen…</div>
     <div id="flist"></div>
     <div class="lb" id="lb" style="display:none"></div>
-    <button class="refresh-btn" onclick="loadData()">🔄 Aktualisieren</button>
+    <button class="refbtn" onclick="loadData()">🔄 Aktualisieren</button>
   </div>
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────
-const COUNTRIES = [
-  // Automatisch qualifiziert
-  {id:"at",flag:"🇦🇹",country:"Österreich",    artist:"COSMÓ",                          song:"Tanzschein",         q:"🏠"},
-  {id:"de",flag:"🇩🇪",country:"Deutschland",   artist:"Sarah Engels",                   song:"Fire",               q:"⭐"},
-  {id:"fr",flag:"🇫🇷",country:"Frankreich",    artist:"Monroe",                         song:"Regarde !",          q:"⭐"},
-  {id:"it",flag:"🇮🇹",country:"Italien",       artist:"Sal Da Vinci",                   song:"Per sempre sì",      q:"⭐"},
-  {id:"gb",flag:"🇬🇧",country:"Großbritannien",artist:"Look Mum No Computer",           song:"Eins, Zwei, Drei",   q:"⭐"},
-  // SF1 Qualifiziert
-  {id:"be",flag:"🇧🇪",country:"Belgien",       artist:"Essyla",                         song:"Dancing on the Ice", q:"SF1"},
-  {id:"hr",flag:"🇭🇷",country:"Kroatien",      artist:"LELEK",                          song:"Andromeda",          q:"SF1"},
-  {id:"fi",flag:"🇫🇮",country:"Finnland",      artist:"Linda Lampenius & Pete Parkkonen",song:"Liekinheitin",      q:"SF1"},
-  {id:"gr",flag:"🇬🇷",country:"Griechenland",  artist:"Akylas",                         song:"Ferto",              q:"SF1"},
-  {id:"il",flag:"🇮🇱",country:"Israel",        artist:"Noam Bettan",                    song:"Michelle",           q:"SF1"},
-  {id:"lt",flag:"🇱🇹",country:"Litauen",       artist:"Lion Ceccah",                    song:"Sólo Quiero Más",    q:"SF1"},
-  {id:"md",flag:"🇲🇩",country:"Moldawien",     artist:"Satoshi",                        song:"Viva, Moldova!",     q:"SF1"},
-  {id:"pl",flag:"🇵🇱",country:"Polen",         artist:"ALICJA",                         song:"Pray",               q:"SF1"},
-  {id:"rs",flag:"🇷🇸",country:"Serbien",       artist:"LAVINA",                         song:"Kraj Mene",          q:"SF1"},
-  {id:"se",flag:"🇸🇪",country:"Schweden",      artist:"FELICIA",                        song:"My System",          q:"SF1"},
-  // SF2 Qualifiziert
-  {id:"al",flag:"🇦🇱",country:"Albanien",      artist:"Alis",                           song:"Nân",                q:"SF2"},
-  {id:"am",flag:"🇦🇲",country:"Armenien",      artist:"SIMÓN",                          song:"Paloma Rumba",       q:"SF2"},
-  {id:"az",flag:"🇦🇿",country:"Aserbaidschan", artist:"JIVA",                           song:"Just Go",            q:"SF2"},
-  {id:"cy",flag:"🇨🇾",country:"Zypern",        artist:"Antigoni",                       song:"JALLA",              q:"SF2"},
-  {id:"dk",flag:"🇩🇰",country:"Dänemark",      artist:"Søren Torpegaard Lund",          song:"Før vi går hjem",    q:"SF2"},
-  {id:"ee",flag:"🇪🇪",country:"Estland",       artist:"Vanilla Ninja",                  song:"Too Epic to Be True", q:"SF2"},
-  {id:"ge",flag:"🇬🇪",country:"Georgien",      artist:"Bzikebi",                        song:"Tsitsinatela",       q:"SF2"},
-  {id:"no",flag:"🇳🇴",country:"Norwegen",      artist:"JONAS LOVV",                     song:"YA YA YA",           q:"SF2"},
-  {id:"pt",flag:"🇵🇹",country:"Portugal",      artist:"Bandidos do Cante",              song:"Rosa",               q:"SF2"},
-  {id:"ch",flag:"🇨🇭",country:"Schweiz",       artist:"Veronica Fusaro",                song:"Alice",              q:"SF2"},
+const COUNTRIES=[
+  {id:"at",flag:"🇦🇹",country:"Österreich",    artist:"COSMÓ",                           song:"Tanzschein"},
+  {id:"de",flag:"🇩🇪",country:"Deutschland",   artist:"Sarah Engels",                    song:"Fire"},
+  {id:"fr",flag:"🇫🇷",country:"Frankreich",    artist:"Monroe",                          song:"Regarde !"},
+  {id:"it",flag:"🇮🇹",country:"Italien",       artist:"Sal Da Vinci",                    song:"Per sempre sì"},
+  {id:"gb",flag:"🇬🇧",country:"Großbritannien",artist:"Look Mum No Computer",            song:"Eins, Zwei, Drei"},
+  {id:"be",flag:"🇧🇪",country:"Belgien",       artist:"Essyla",                          song:"Dancing on the Ice"},
+  {id:"hr",flag:"🇭🇷",country:"Kroatien",      artist:"LELEK",                           song:"Andromeda"},
+  {id:"fi",flag:"🇫🇮",country:"Finnland",      artist:"Linda Lampenius & Pete Parkkonen",song:"Liekinheitin"},
+  {id:"gr",flag:"🇬🇷",country:"Griechenland",  artist:"Akylas",                          song:"Ferto"},
+  {id:"il",flag:"🇮🇱",country:"Israel",        artist:"Noam Bettan",                     song:"Michelle"},
+  {id:"lt",flag:"🇱🇹",country:"Litauen",       artist:"Lion Ceccah",                     song:"Sólo Quiero Más"},
+  {id:"md",flag:"🇲🇩",country:"Moldawien",     artist:"Satoshi",                         song:"Viva, Moldova!"},
+  {id:"pl",flag:"🇵🇱",country:"Polen",         artist:"ALICJA",                          song:"Pray"},
+  {id:"rs",flag:"🇷🇸",country:"Serbien",       artist:"LAVINA",                          song:"Kraj Mene"},
+  {id:"se",flag:"🇸🇪",country:"Schweden",      artist:"FELICIA",                         song:"My System"},
+  {id:"al",flag:"🇦🇱",country:"Albanien",      artist:"Alis",                            song:"Nân"},
+  {id:"am",flag:"🇦🇲",country:"Armenien",      artist:"SIMÓN",                           song:"Paloma Rumba"},
+  {id:"az",flag:"🇦🇿",country:"Aserbaidschan", artist:"JIVA",                            song:"Just Go"},
+  {id:"cy",flag:"🇨🇾",country:"Zypern",        artist:"Antigoni",                        song:"JALLA"},
+  {id:"dk",flag:"🇩🇰",country:"Dänemark",      artist:"Søren Torpegaard Lund",           song:"Før vi går hjem"},
+  {id:"ee",flag:"🇪🇪",country:"Estland",       artist:"Vanilla Ninja",                   song:"Too Epic to Be True"},
+  {id:"ge",flag:"🇬🇪",country:"Georgien",      artist:"Bzikebi",                         song:"Tsitsinatela"},
+  {id:"no",flag:"🇳🇴",country:"Norwegen",      artist:"JONAS LOVV",                      song:"YA YA YA"},
+  {id:"pt",flag:"🇵🇹",country:"Portugal",      artist:"Bandidos do Cante",               song:"Rosa"},
+  {id:"ch",flag:"🇨🇭",country:"Schweiz",       artist:"Veronica Fusaro",                 song:"Alice"},
 ];
 
-const PTS  = [1,2,3,4,5,6,7,8,10,12];
-const PTSL = {12:"⭐ Douze Points!",10:"Fantastisch",8:"Super",7:"Sehr gut",6:"Gut",5:"Ok+",4:"Ok",3:"Naja",2:"Schwach",1:"💀 Null Points"};
+const PTS=[1,2,3,4,5,6,7,8,10,12];
+const PTSL={12:"⭐ Douze Points!",10:"Fantastisch",8:"Super",7:"Sehr gut",6:"Gut",5:"Ok+",4:"Ok",3:"Naja",2:"Schwach",1:"💀 Null Points"};
 
-let userName="", myVotes={}, allData={votes:{},finalResult:null};
-let dbUrl="", useDB=false, finalRanking=[];
+let userName="",myVotes={},allData={votes:{},finalResult:null};
+let dbUrl="",useDB=false,finalRanking=[];
 
-// ── INIT ──────────────────────────────────────────────────────
-window.onload = () => {
-  const n = localStorage.getItem("esc26_name");
-  if (n) document.getElementById("name-inp").value = n;
-  document.getElementById("name-inp").onkeydown = e => { if(e.key==="Enter") goSetup(); };
+// ── SAFE KEY: Firebase doesn't allow . # $ [ ] / in keys ──
+function safeKey(s){ return s.replace(/[.#$\[\]/\s]/g,"_").substring(0,30); }
 
-  // If URL has ?db= param, skip setup
-  const db = new URLSearchParams(location.search).get("db");
-  if (db) {
-    dbUrl = decodeURIComponent(db);
-    document.getElementById("db-inp").value = dbUrl;
-    localStorage.setItem("esc26_db", dbUrl);
+// ── INIT ──
+window.onload=()=>{
+  const n=localStorage.getItem("esc26_name");
+  if(n) document.getElementById("name-inp").value=n;
+  const db=new URLSearchParams(location.search).get("db");
+  if(db){
+    const decoded=decodeURIComponent(db);
+    document.getElementById("db-inp").value=decoded;
+    localStorage.setItem("esc26_db",decoded);
   } else {
-    const saved = localStorage.getItem("esc26_db");
-    if (saved) document.getElementById("db-inp").value = saved;
+    const s=localStorage.getItem("esc26_db");
+    if(s) document.getElementById("db-inp").value=s;
   }
+  document.getElementById("name-inp").onkeydown=e=>{if(e.key==="Enter")goSetup();};
 };
 
-function goSetup() {
-  const n = document.getElementById("name-inp").value.trim();
-  if (!n) { alert("Bitte Namen eingeben!"); return; }
-  userName = n;
-  localStorage.setItem("esc26_name", n);
-
-  // If db already in URL, skip setup
-  const db = new URLSearchParams(location.search).get("db");
-  if (db) { dbUrl = decodeURIComponent(db); startApp(true); return; }
-
-  document.getElementById("name-screen").style.display = "none";
-  document.getElementById("setup-screen").style.display = "flex";
+function goSetup(){
+  const n=document.getElementById("name-inp").value.trim();
+  if(!n){alert("Bitte Namen eingeben!");return;}
+  userName=n;
+  localStorage.setItem("esc26_name",n);
+  const db=new URLSearchParams(location.search).get("db");
+  if(db){dbUrl=decodeURIComponent(db);startApp(true);return;}
+  document.getElementById("name-screen").style.display="none";
+  document.getElementById("setup-screen").style.display="flex";
 }
 
-function connectDB() {
-  let v = document.getElementById("db-inp").value.trim().replace(/\/$/, "");
-  if (!v || !v.includes("firebasedatabase.app")) {
-    showMsg("setup-msg","err","Bitte eine gültige Firebase-URL eingeben."); return;
+function connectDB(){
+  let v=document.getElementById("db-inp").value.trim().replace(/\/$/,"");
+  if(!v||!v.includes("firebasedatabase.app")){
+    showMsg("setup-msg","err","Bitte eine gültige Firebase-URL eingeben.");return;
   }
-  dbUrl = v;
-  localStorage.setItem("esc26_db", dbUrl);
+  dbUrl=v;
+  localStorage.setItem("esc26_db",dbUrl);
   startApp(true);
 }
 
-function localMode() {
-  dbUrl = "";
-  startApp(false);
-}
+function localMode(){dbUrl="";startApp(false);}
 
-function startApp(withDB) {
-  useDB = withDB;
-  const sv = localStorage.getItem("esc26_votes");
-  if (sv) myVotes = JSON.parse(sv);
-
-  document.getElementById("name-screen").style.display = "none";
-  document.getElementById("setup-screen").style.display = "none";
-  document.getElementById("app").style.display = "block";
-  document.getElementById("hdr-name").innerHTML = `<span class="dot"></span>${userName}`;
-
-  if (withDB) {
-    const shareUrl = location.href.split("?")[0] + "?db=" + encodeURIComponent(dbUrl);
-    document.getElementById("share-link-txt").textContent = shareUrl;
-    document.getElementById("share-box").style.display = "block";
+function startApp(withDB){
+  useDB=withDB;
+  const sv=localStorage.getItem("esc26_votes");
+  if(sv) myVotes=JSON.parse(sv);
+  document.getElementById("name-screen").style.display="none";
+  document.getElementById("setup-screen").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("hname").innerHTML=`<span class="dot"></span>${userName}`;
+  if(withDB){
+    const shareUrl=location.href.split("?")[0]+"?db="+encodeURIComponent(dbUrl);
+    document.getElementById("sharelinktxt").textContent=shareUrl;
+    document.getElementById("sharebox").style.display="block";
     loadData();
-    setInterval(loadData, 10000);
+    setInterval(loadData,10000);
   }
-
   renderCountries();
   updateProg();
-  renderRanking();
-  renderFriends();
 }
 
-// ── FIREBASE REST ──────────────────────────────────────────────
-async function fbGet(path) {
-  const r = await fetch(`${dbUrl}/${path}.json`);
+// ── FIREBASE REST ──
+async function fbGet(path){
+  const r=await fetch(`${dbUrl}/${path}.json`,{method:"GET"});
+  if(!r.ok) throw new Error("GET failed: "+r.status);
   return r.json();
 }
-async function fbPut(path, data) {
-  await fetch(`${dbUrl}/${path}.json`, {
-    method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)
+
+// Use PATCH on the parent to set only this user's key – atomic, no conflicts
+async function fbPatch(path,data){
+  const r=await fetch(`${dbUrl}/${path}.json`,{
+    method:"PATCH",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
   });
+  if(!r.ok){
+    const txt=await r.text();
+    throw new Error("PATCH failed: "+r.status+" "+txt);
+  }
+  return r.json();
 }
 
-async function loadData() {
-  if (!useDB) return;
-  try {
-    const votes = await fbGet("esc26/votes");
-    const fr    = await fbGet("esc26/finalResult");
-    allData.votes = votes || {};
-    allData.finalResult = fr || null;
+async function fbPut(path,data){
+  const r=await fetch(`${dbUrl}/${path}.json`,{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  if(!r.ok){
+    const txt=await r.text();
+    throw new Error("PUT failed: "+r.status+" "+txt);
+  }
+  return r.json();
+}
+
+async function loadData(){
+  if(!useDB)return;
+  try{
+    const votes=await fbGet("esc26/votes");
+    const fr=await fbGet("esc26/finalResult");
+    allData.votes=votes||{};
+    allData.finalResult=(fr&&fr!="null")?fr:null;
     renderRanking();
     renderFriends();
-    if (allData.finalResult) renderFinalDisplay();
-    document.getElementById("vote-sync").textContent = "Sync: " + new Date().toLocaleTimeString("de-DE");
-  } catch(e) { console.error(e); }
+    if(allData.finalResult) renderFinalDisplay();
+    document.getElementById("vsync").textContent="Sync: "+new Date().toLocaleTimeString("de-DE");
+  }catch(e){console.error("loadData:",e);}
 }
 
-// ── VOTE TAB ──────────────────────────────────────────────────
-function renderCountries() {
-  document.getElementById("clist").innerHTML = COUNTRIES.map(c => `
-    <div class="ccard${myVotes[c.id]?" voted":""}" id="cc-${c.id}">
+// ── VOTE ──
+function renderCountries(){
+  document.getElementById("clist").innerHTML=COUNTRIES.map(c=>`
+    <div class="cc${myVotes[c.id]?" voted":""}" id="cc-${c.id}">
       <div class="ctop">
         <div class="flag">${c.flag}</div>
-        <div class="cinfo">
-          <div class="cname">${c.country} <span style="font-size:10px;color:var(--sub);font-weight:600">${c.q}</span></div>
-          <div class="aname">${c.artist}</div>
-          <div class="sname">„${c.song}"</div>
+        <div class="ci">
+          <div class="cn">${c.country}</div>
+          <div class="an">${c.artist}</div>
+          <div class="sn">„${c.song}"</div>
         </div>
-        <div class="badge" id="b-${c.id}">${myVotes[c.id]||""}p</div>
+        <div class="bdg" id="b-${c.id}">${myVotes[c.id]||""}p</div>
       </div>
-      <div class="srow">${PTS.map(p=>`<button class="sbtn${myVotes[c.id]===p?" on":""}" id="sb-${c.id}-${p}" onclick="vote('${c.id}',${p})">${p}</button>`).join("")}</div>
-      <div class="plbl" id="pl-${c.id}">${PTSL[myVotes[c.id]]||""}</div>
+      <div class="srow">${PTS.map(p=>`<button class="sb${myVotes[c.id]===p?" on":""}" id="sb-${c.id}-${p}" onclick="vote('${c.id}',${p})">${p}</button>`).join("")}</div>
+      <div class="pl" id="pl-${c.id}">${PTSL[myVotes[c.id]]||""}</div>
     </div>`).join("");
-
-  // Show badges for already-voted
-  COUNTRIES.forEach(c => {
-    if (myVotes[c.id]) {
-      document.getElementById("b-"+c.id).style.display = "block";
-      document.getElementById("pl-"+c.id).style.display = "block";
+  COUNTRIES.forEach(c=>{
+    if(myVotes[c.id]){
+      document.getElementById("b-"+c.id).style.display="block";
+      document.getElementById("pl-"+c.id).style.display="block";
     }
   });
 }
 
-function vote(id, p) {
-  myVotes[id] = p;
-  localStorage.setItem("esc26_votes", JSON.stringify(myVotes));
-  PTS.forEach(x => {
-    const b = document.getElementById(`sb-${id}-${x}`);
-    if(b) b.className = "sbtn"+(x===p?" on":"");
+function vote(id,p){
+  myVotes[id]=p;
+  localStorage.setItem("esc26_votes",JSON.stringify(myVotes));
+  PTS.forEach(x=>{
+    const b=document.getElementById(`sb-${id}-${x}`);
+    if(b) b.className="sb"+(x===p?" on":"");
   });
-  const badge = document.getElementById("b-"+id);
-  badge.textContent = p+"p"; badge.style.display="block";
-  const pl = document.getElementById("pl-"+id);
-  pl.textContent = PTSL[p]||""; pl.style.display="block";
-  document.getElementById("cc-"+id).className = "ccard voted";
+  const bdg=document.getElementById("b-"+id);
+  bdg.textContent=p+"p";bdg.style.display="block";
+  const pl=document.getElementById("pl-"+id);
+  pl.textContent=PTSL[p]||"";pl.style.display="block";
+  document.getElementById("cc-"+id).className="cc voted";
   updateProg();
 }
 
-function updateProg() {
-  const n = Object.keys(myVotes).length;
-  document.getElementById("prog-txt").textContent = `Bewertet: ${n} / ${COUNTRIES.length}`;
-  document.getElementById("prog-fill").style.width = (n/COUNTRIES.length*100)+"%";
+function updateProg(){
+  const n=Object.keys(myVotes).length;
+  document.getElementById("ptxt").textContent=`Bewertet: ${n} / ${COUNTRIES.length}`;
+  document.getElementById("pfill").style.width=(n/COUNTRIES.length*100)+"%";
 }
 
-async function submitVotes() {
-  const btn = document.getElementById("share-btn");
-  if (!Object.keys(myVotes).length) { showMsg("vote-msg","err","Bitte erst abstimmen!"); return; }
-  btn.disabled=true; btn.innerHTML='<span class="sp"></span>Wird geteilt…';
-  showMsg("vote-msg","load","⏳ Wird gespeichert…");
+async function submitVotes(){
+  const btn=document.getElementById("sharebtn");
+  if(!Object.keys(myVotes).length){showMsg("votemsg","err","Bitte erst abstimmen!");return;}
+  btn.disabled=true;
+  btn.innerHTML='<span class="sp"></span>Wird geteilt…';
+  showMsg("votemsg","load","⏳ Wird gespeichert…");
 
-  if (!useDB) {
-    showMsg("vote-msg","ok","✅ Lokal gespeichert ("+Object.keys(myVotes).length+" Länder)");
-    btn.innerHTML="✅ Votes speichern"; btn.disabled=false; return;
+  if(!useDB){
+    showMsg("votemsg","ok","✅ Lokal gespeichert ("+Object.keys(myVotes).length+" Länder)");
+    btn.innerHTML="✅ Votes speichern";btn.disabled=false;return;
   }
 
-  try {
-    // Write only THIS user's node – no conflicts with other users!
-    const key = userName.replace(/[.#$\[\]/]/g,"_");
-    await fbPut(`esc26/votes/${key}`, {name:userName, votes:myVotes, ts:Date.now()});
+  try{
+    const key=safeKey(userName);
+    // PATCH on /esc26/votes – sets only this user's entry, no conflict with others
+    const payload={};
+    payload[key]={name:userName,votes:myVotes,ts:Date.now()};
+    await fbPatch("esc26/votes",payload);
     await loadData();
-    showMsg("vote-msg","ok","✅ Votes geteilt! ("+Object.keys(myVotes).length+" Länder)");
+    showMsg("votemsg","ok","✅ Geteilt! "+Object.keys(myVotes).length+" Länder bewertet.");
     btn.innerHTML="✅ Votes aktualisieren";
-  } catch(e) {
-    showMsg("vote-msg","err","⚠️ Fehler – Internetverbindung prüfen und nochmal versuchen.");
-    btn.innerHTML="✅ Votes mit Freunden teilen";
+  }catch(e){
+    console.error("submitVotes:",e);
+    showMsg("votemsg","err","⚠️ Fehler: "+e.message);
   }
   btn.disabled=false;
 }
 
-// ── RANKING TAB ───────────────────────────────────────────────
-function renderRanking() {
-  const votes = allData.votes || {};
-  const vc = Object.keys(votes).length;
-  document.getElementById("rank-sub").innerHTML = `<span class="dot"></span>${vc} Teilnehmer · Auto-Update alle 10s`;
-
-  const scored = COUNTRIES.map(c => {
-    let tot=0, vn=0;
-    Object.values(votes).forEach(v => { if(v.votes&&v.votes[c.id]!=null){tot+=v.votes[c.id];vn++;} });
-    return {...c, tot, vn};
+// ── RANKING ──
+function renderRanking(){
+  const votes=allData.votes||{};
+  const vc=Object.keys(votes).length;
+  document.getElementById("ranksub").innerHTML=`<span class="dot"></span>${vc} Teilnehmer · Auto-Update alle 10s`;
+  const scored=COUNTRIES.map(c=>{
+    let tot=0,vn=0;
+    Object.values(votes).forEach(v=>{if(v.votes&&v.votes[c.id]!=null){tot+=Number(v.votes[c.id]);vn++;}});
+    return{...c,tot,vn};
   }).sort((a,b)=>b.tot-a.tot);
-
   const M=["🥇","🥈","🥉"];
-  document.getElementById("rank-list").innerHTML = scored.map((c,i)=>`
+  document.getElementById("ranklist").innerHTML=scored.map((c,i)=>`
     <div class="rrow">
       <div class="rpos">${M[i]||"#"+(i+1)}</div>
       <div class="rflag">${c.flag}</div>
-      <div class="rinfo">
-        <div class="rcountry">${c.country}</div>
-        <div class="rartist">${c.artist} · „${c.song}"</div>
-      </div>
-      <div>
-        <div class="rpts">${c.tot}p</div>
-        <div class="rvoters">${c.vn} 👤</div>
-      </div>
+      <div class="rinfo"><div class="rcn">${c.country}</div><div class="ran">${c.artist} · „${c.song}"</div></div>
+      <div><div class="rpts">${c.tot}p</div><div class="rvt">${c.vn} 👤</div></div>
     </div>`).join("");
 }
 
-// ── FINAL RESULT ──────────────────────────────────────────────
-function openFinal() { finalRanking=[]; renderFinalInput(); }
+// ── FINAL ──
+function openFinal(){finalRanking=[];renderFinalInput();}
 
-function renderFinalInput() {
-  const rem = COUNTRIES.filter(c=>!finalRanking.includes(c.id));
-  document.getElementById("final-area").innerHTML = `
-    <p style="font-size:13px;color:var(--sub);margin-bottom:8px">Klicke Länder in Reihenfolge (1. Platz zuerst):</p>
-    ${finalRanking.map((id,i)=>{
-      const c=COUNTRIES.find(x=>x.id===id);
-      return `<div class="final-item"><span class="frank">#${i+1}</span><span>${c.flag} ${c.country} · ${c.artist}</span><button class="rm-btn" onclick="remFinal('${id}')">✕</button></div>`;
-    }).join("")}
+function renderFinalInput(){
+  const rem=COUNTRIES.filter(c=>!finalRanking.includes(c.id));
+  document.getElementById("finalarea").innerHTML=`
+    <p style="font-size:13px;color:var(--sub);margin-bottom:8px">Tippe Länder in Reihenfolge (1. Platz zuerst):</p>
+    ${finalRanking.map((id,i)=>{const c=COUNTRIES.find(x=>x.id===id);return`<div class="fitem"><span class="frank">#${i+1}</span><span>${c.flag} ${c.country}</span><button class="rmbtn" onclick="remFinal('${id}')">✕</button></div>`;}).join("")}
     ${finalRanking.length<10
-      ? `<p style="font-size:12px;color:var(--sub);margin:10px 0 6px">Noch ${10-finalRanking.length} wählen:</p>
-         <div class="picker">${rem.map(c=>`<button class="pk-btn" onclick="addFinal('${c.id}')">${c.flag} ${c.country}</button>`).join("")}</div>`
-      : `<button class="accent-btn" onclick="saveFinal()">✅ Top-10 für alle speichern</button>`
-    }`;
+      ?`<p style="font-size:12px;color:var(--sub);margin:10px 0 6px">Noch ${10-finalRanking.length} wählen:</p><div class="picker">${rem.map(c=>`<button class="pkbtn" onclick="addFinal('${c.id}')">${c.flag} ${c.country}</button>`).join("")}</div>`
+      :`<button class="accbtn" onclick="saveFinal()">✅ Top-10 für alle speichern</button>`}`;
 }
 
 function addFinal(id){if(finalRanking.length<10){finalRanking.push(id);renderFinalInput();}}
@@ -481,29 +473,28 @@ function remFinal(id){finalRanking=finalRanking.filter(x=>x!==id);renderFinalInp
 
 async function saveFinal(){
   const result={ranking:finalRanking,ts:Date.now()};
-  if(useDB){ try{await fbPut("esc26/finalResult",result);}catch(e){alert("Fehler!");return;} }
+  if(useDB){try{await fbPut("esc26/finalResult",result);}catch(e){alert("Fehler: "+e.message);return;}}
   allData.finalResult=result;
-  renderFinalDisplay();
-  renderFriends();
+  renderFinalDisplay();renderFriends();
 }
 
 function renderFinalDisplay(){
   if(!allData.finalResult)return;
   const r=allData.finalResult.ranking;
   const EM=["🥇","🥈","🥉","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"];
-  document.getElementById("final-area").innerHTML=`
-    <p style="color:#4caf50;font-weight:800;margin-bottom:10px">✅ Offizielles Top-10 eingetragen!</p>
-    ${r.map((id,i)=>{const c=COUNTRIES.find(x=>x.id===id);return`<div class="final-ri">${EM[i]||""} ${c?c.flag+" "+c.country+" · "+c.artist:id}</div>`;}).join("")}
-    <button class="sm-accent-btn" style="margin-top:12px" onclick="openFinal()">✏️ Ändern</button>`;
+  document.getElementById("finalarea").innerHTML=`
+    <p style="color:#4caf50;font-weight:800;margin-bottom:10px">✅ Offizielles Top-10!</p>
+    ${r.map((id,i)=>{const c=COUNTRIES.find(x=>x.id===id);return`<div class="fri">${EM[i]||""} ${c?c.flag+" "+c.country+" · "+c.artist:id}</div>`;}).join("")}
+    <button class="smaccbtn" style="margin-top:12px" onclick="openFinal()">✏️ Ändern</button>`;
 }
 
-// ── FRIENDS TAB ───────────────────────────────────────────────
-function acc(uv, fr){
+// ── FRIENDS ──
+function acc(uv,fr){
   if(!fr||!uv)return null;
   let s=0;
   fr.forEach((id,i)=>{
-    const up=uv[id]||0, ep=PTS[PTS.length-1-Math.min(i,PTS.length-1)];
-    if(up===ep)s+=2; else if(Math.abs(up-ep)<=2)s+=1;
+    const up=Number(uv[id]||0),ep=PTS[PTS.length-1-Math.min(i,PTS.length-1)];
+    if(up===ep)s+=2;else if(Math.abs(up-ep)<=2)s+=1;
   });
   return s;
 }
@@ -512,62 +503,52 @@ function renderFriends(){
   const votes=allData.votes||{};
   const users=Object.entries(votes);
   const fr=allData.finalResult?allData.finalResult.ranking:null;
-
-  document.getElementById("friends-sub").innerHTML = users.length===0
-    ? "Noch keine Votes geteilt"
-    : `<span class="dot"></span>${users.length} Freunde haben abgestimmt`;
-
+  document.getElementById("friendssub").innerHTML=users.length===0
+    ?`Noch keine Votes geteilt`
+    :`<span class="dot"></span>${users.length} Freunde haben abgestimmt`;
   if(!users.length){
-    document.getElementById("flist").innerHTML=`<div class="no-data">Sobald jemand auf <strong>„Votes teilen"</strong> drückt, erscheinen sie hier!<br><br>👉 Link im 🏆 Ranking-Tab kopieren und teilen.</div>`;
-    document.getElementById("lb").style.display="none";
-    return;
+    document.getElementById("flist").innerHTML=`<div class="nodata">Sobald jemand auf <strong>„Votes teilen"</strong> drückt, erscheinen sie hier!<br><br>👉 Link im 🏆 Ranking-Tab kopieren und teilen.</div>`;
+    document.getElementById("lb").style.display="none";return;
   }
-
-  document.getElementById("flist").innerHTML = users
+  document.getElementById("flist").innerHTML=users
     .sort((a,b)=>Object.keys(b[1].votes||{}).length-Object.keys(a[1].votes||{}).length)
     .map(([key,data])=>{
       const name=data.name||key;
       const vc=Object.keys(data.votes||{}).length;
-      const top5=COUNTRIES.filter(c=>data.votes&&data.votes[c.id]).sort((a,b)=>(data.votes[b.id]||0)-(data.votes[a.id]||0)).slice(0,5);
+      const top5=COUNTRIES.filter(c=>data.votes&&data.votes[c.id]).sort((a,b)=>Number(data.votes[b.id]||0)-Number(data.votes[a.id]||0)).slice(0,5);
       const a=fr?acc(data.votes,fr):null;
-      const isMe=key===userName.replace(/[.#$\[\]/]/g,"_");
-      return `<div class="fcard">
-        <div class="fhdr">
-          <div class="favatar">${name[0].toUpperCase()}</div>
-          <div><div class="fname">${name}${isMe?" (du)":""}</div><div class="fmeta">${vc} Länder bewertet</div></div>
+      const isMe=safeKey(userName)===key;
+      return`<div class="fc">
+        <div class="fh">
+          <div class="fav">${name[0].toUpperCase()}</div>
+          <div><div class="fn">${name}${isMe?" (du)":""}</div><div class="fm">${vc} Länder bewertet</div></div>
           ${a!=null?`<div style="margin-left:auto;text-align:center"><div style="font-size:20px;font-weight:900;color:var(--yellow)">${a}</div><div style="font-size:10px;color:var(--sub)">Pkt</div></div>`:""}
         </div>
-        <div class="fbadges">${top5.map(c=>`<span class="fbadge">${c.flag} ${data.votes[c.id]}p</span>`).join("")}</div>
+        <div class="fbdgs">${top5.map(c=>`<span class="fb">${c.flag} ${data.votes[c.id]}p</span>`).join("")}</div>
       </div>`;
     }).join("");
-
   if(fr){
     const sorted=users.map(([k,d])=>({name:d.name||k,score:acc(d.votes,fr)})).sort((a,b)=>b.score-a.score);
     const M=["🥇","🥈","🥉"];
     document.getElementById("lb").style.display="block";
-    document.getElementById("lb").innerHTML=`<div class="lb-title">🏅 Wer lag am nächsten?</div>
-      ${sorted.map((u,i)=>`<div class="lb-row"><div class="lb-medal">${M[i]||"#"+(i+1)}</div><div class="lb-name">${u.name}</div><div class="lb-score">${u.score} Pkt</div></div>`).join("")}`;
-  } else {
-    document.getElementById("lb").style.display="none";
-  }
+    document.getElementById("lb").innerHTML=`<div class="lbtitle">🏅 Wer lag am nächsten?</div>${sorted.map((u,i)=>`<div class="lbrow"><div class="lbm">${M[i]||"#"+(i+1)}</div><div class="lbn">${u.name}</div><div class="lbs">${u.score} Pkt</div></div>`).join("")}`;
+  }else{document.getElementById("lb").style.display="none";}
 }
 
-// ── HELPERS ───────────────────────────────────────────────────
+// ── HELPERS ──
 function showMsg(id,type,txt){
   const e=document.getElementById(id);
-  e.className="msg "+type; e.innerHTML=txt; e.style.display="block";
+  e.className="msg "+type;e.innerHTML=txt;e.style.display="block";
   if(type==="ok")setTimeout(()=>e.style.display="none",5000);
 }
-
 function copyLink(){
-  const t=document.getElementById("share-link-txt").textContent;
+  const t=document.getElementById("sharelinktxt").textContent;
   navigator.clipboard.writeText(t).then(()=>{
-    const b=document.querySelector(".copy-btn");
+    const b=document.querySelector(".copybtn");
     b.textContent="✅ Kopiert!";
     setTimeout(()=>b.textContent="📋 Link kopieren",2000);
   });
 }
-
 function showTab(name,el){
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
