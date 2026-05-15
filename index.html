@@ -181,31 +181,34 @@ header{background:var(--blue);padding:12px 16px 0;position:sticky;top:0;z-index:
 </div>
 <script>
 const COUNTRIES=[
-  {id:"at",flag:"\u{1F1E6}\u{1F1F9}",country:"\u00d6sterreich",artist:"COSM\u00d3"},
-  {id:"de",flag:"\u{1F1E9}\u{1F1EA}",country:"Deutschland",artist:"Sarah Engels"},
-  {id:"fr",flag:"\u{1F1EB}\u{1F1F7}",country:"Frankreich",artist:"Monroe"},
-  {id:"it",flag:"\u{1F1EE}\u{1F1F9}",country:"Italien",artist:"Sal Da Vinci"},
-  {id:"gb",flag:"\u{1F1EC}\u{1F1E7}",country:"Gro\u00dfbritannien",artist:"Look Mum No Computer"},
-  {id:"be",flag:"\u{1F1E7}\u{1F1EA}",country:"Belgien",artist:"Essyla"},
-  {id:"hr",flag:"\u{1F1ED}\u{1F1F7}",country:"Kroatien",artist:"LELEK"},
-  {id:"fi",flag:"\u{1F1EB}\u{1F1EE}",country:"Finnland",artist:"Linda Lampenius & Pete Parkkonen"},
-  {id:"gr",flag:"\u{1F1EC}\u{1F1F7}",country:"Griechenland",artist:"Akylas"},
-  {id:"il",flag:"\u{1F1EE}\u{1F1F1}",country:"Israel",artist:"Noam Bettan"},
-  {id:"lt",flag:"\u{1F1F1}\u{1F1F9}",country:"Litauen",artist:"Lion Ceccah"},
-  {id:"md",flag:"\u{1F1F2}\u{1F1E9}",country:"Moldawien",artist:"Satoshi"},
-  {id:"pl",flag:"\u{1F1F5}\u{1F1F1}",country:"Polen",artist:"ALICJA"},
-  {id:"rs",flag:"\u{1F1F7}\u{1F1F8}",country:"Serbien",artist:"LAVINA"},
-  {id:"se",flag:"\u{1F1F8}\u{1F1EA}",country:"Schweden",artist:"FELICIA"},
-  {id:"al",flag:"\u{1F1E6}\u{1F1F1}",country:"Albanien",artist:"Alis"},
-  {id:"am",flag:"\u{1F1E6}\u{1F1F2}",country:"Armenien",artist:"SIM\u00d3N"},
-  {id:"az",flag:"\u{1F1E6}\u{1F1FF}",country:"Aserbaidschan",artist:"JIVA"},
-  {id:"cy",flag:"\u{1F1E8}\u{1F1FE}",country:"Zypern",artist:"Antigoni"},
-  {id:"dk",flag:"\u{1F1E9}\u{1F1F0}",country:"D\u00e4nemark",artist:"S\u00f8ren Torpegaard Lund"},
-  {id:"ee",flag:"\u{1F1EA}\u{1F1EA}",country:"Estland",artist:"Vanilla Ninja"},
-  {id:"ge",flag:"\u{1F1EC}\u{1F1EA}",country:"Georgien",artist:"Bzikebi"},
-  {id:"no",flag:"\u{1F1F3}\u{1F1F4}",country:"Norwegen",artist:"JONAS LOVV"},
-  {id:"pt",flag:"\u{1F1F5}\u{1F1F9}",country:"Portugal",artist:"Bandidos do Cante"},
-  {id:"ch",flag:"\u{1F1E8}\u{1F1ED}",country:"Schweiz",artist:"Veronica Fusaro"},
+  // Big 4 + Gastgeber
+  {id:"at",flag:"\u{1F1E6}\u{1F1F9}",country:"\u00d6sterreich",artist:"COSM\u00d3",song:"Tanzschein"},
+  {id:"de",flag:"\u{1F1E9}\u{1F1EA}",country:"Deutschland",artist:"Abor & Tynna",song:"Baller"},
+  {id:"fr",flag:"\u{1F1EB}\u{1F1F7}",country:"Frankreich",artist:"Louane",song:"Maman"},
+  {id:"it",flag:"\u{1F1EE}\u{1F1F9}",country:"Italien",artist:"Lucio Corsi",song:"Volevo essere un duro"},
+  {id:"gb",flag:"\u{1F1EC}\u{1F1E7}",country:"Gro\u00dfbritannien",artist:"Remember Monday",song:"What the Hell Just Happened?"},
+  // SF1 Qualifiziert
+  {id:"be",flag:"\u{1F1E7}\u{1F1EA}",country:"Belgien",artist:"Essyla",song:"Libre"},
+  {id:"hr",flag:"\u{1F1ED}\u{1F1F7}",country:"Kroatien",artist:"Marko Bo\u0161njak",song:"Poison Cake"},
+  {id:"fi",flag:"\u{1F1EB}\u{1F1EE}",country:"Finnland",artist:"Erika Vikman",song:"Ich komme"},
+  {id:"gr",flag:"\u{1F1EC}\u{1F1F7}",country:"Griechenland",artist:"Klavdia",song:"Asterom\u00e1chi"},
+  {id:"il",flag:"\u{1F1EE}\u{1F1F1}",country:"Israel",artist:"Yuval Raphael",song:"New Day Will Rise"},
+  {id:"lt",flag:"\u{1F1F1}\u{1F1F9}",country:"Litauen",artist:"Tavo akys",song:"Katažyna"},
+  {id:"md",flag:"\u{1F1F2}\u{1F1E9}",country:"Moldawien",artist:"Satoshi",song:"Viva, Moldova!"},
+  {id:"pl",flag:"\u{1F1F5}\u{1F1F1}",country:"Polen",artist:"ALICJA",song:"The Tower"},
+  {id:"rs",flag:"\u{1F1F7}\u{1F1F8}",country:"Serbien",artist:"Konstrakta",song:"Kad svi odmori\u0161"},
+  {id:"se",flag:"\u{1F1F8}\u{1F1EA}",country:"Schweden",artist:"KAJ",song:"Bara bada bastu"},
+  // SF2 Qualifiziert
+  {id:"bg",flag:"\u{1F1E7}\u{1F1EC}",country:"Bulgarien",artist:"Dara",song:"Bangaranga"},
+  {id:"ua",flag:"\u{1F1FA}\u{1F1E6}",country:"Ukraine",artist:"LEL\u00c9KA",song:"Ridnym"},
+  {id:"no",flag:"\u{1F1F3}\u{1F1F4}",country:"Norwegen",artist:"JONAS LOVV",song:"Ya Ya Ya"},
+  {id:"au",flag:"\u{1F1E6}\u{1F1FA}",country:"Australien",artist:"Delta Goodrem",song:"Eclipse"},
+  {id:"ro",flag:"\u{1F1F7}\u{1F1F4}",country:"Rum\u00e4nien",artist:"Alexandra C\u0103pit\u0103nescu",song:"Choke Me"},
+  {id:"mt",flag:"\u{1F1F2}\u{1F1F9}",country:"Malta",artist:"AIDAN",song:"Bella"},
+  {id:"cy",flag:"\u{1F1E8}\u{1F1FE}",country:"Zypern",artist:"Antigoni",song:"Jalla"},
+  {id:"al",flag:"\u{1F1E6}\u{1F1F1}",country:"Albanien",artist:"Alis",song:"N\u00e2n"},
+  {id:"dk",flag:"\u{1F1E9}\u{1F1F0}",country:"D\u00e4nemark",artist:"S\u00f8ren Torpegaard Lund",song:"F\u00f8r vi g\u00e5r hjem"},
+  {id:"cz",flag:"\u{1F1E8}\u{1F1FF}",country:"Tschechien",artist:"Daniel Zizka",song:"Crossroads"},
 ];
 const MEDALS=["\u{1F947}","\u{1F948}","\u{1F949}"];
 let userName="",dbUrl="",useDB=false;
@@ -278,7 +281,7 @@ function renderList(listId,order,prefix){
     const label=i<3?MEDALS[i]:"#"+(i+1);
     let db="";
     if(fr){const fp=fr.indexOf(id)+1;if(fp>0){const d=(i+1)-fp;if(d===0)db=`<span class="diff-badge diff-zero">\u00b10</span>`;else if(d<0)db=`<span class="diff-badge diff-pos">+${Math.abs(d)}</span>`;else db=`<span class="diff-badge diff-neg">-${d}</span>`;}}
-    return`<li class="dnd-item" data-id="${id}"><div class="rank-pos">${label}</div><div class="item-flag">${c.flag}</div><div class="item-info"><div class="item-country">${c.country}</div><div class="item-artist">${c.artist}</div></div>${db}<div class="drag-handle" data-handle="true">\u2823</div></li>`;
+    return`<li class="dnd-item" data-id="${id}"><div class="rank-pos">${label}</div><div class="item-flag">${c.flag}</div><div class="item-info"><div class="item-country">${c.country}</div><div class="item-artist">${c.artist}${c.song?' · „'+c.song+'“':''}</div></div>${db}<div class="drag-handle" data-handle="true">\u2823</div></li>`;
   }).join("");
   attachDrag(listEl,prefix);
 }
@@ -295,7 +298,8 @@ function attachDrag(listEl,prefix){
   listEl.addEventListener("dragover",e=>{e.preventDefault();const target=e.target.closest(".dnd-item");if(!target||target===dragSrc)return;items().forEach(i=>i.classList.remove("drag-over"));target.classList.add("drag-over");const all=items();const from=all.indexOf(dragSrc),to=all.indexOf(target);if(from<0||to<0)return;if(from<to)listEl.insertBefore(dragSrc,target.nextSibling);else listEl.insertBefore(dragSrc,target);});
   let touchItem=null,touchClone=null,touchOffsetY=0;
   listEl.addEventListener("touchstart",e=>{const h=e.target.closest("[data-handle]");if(!h)return;const item=h.closest(".dnd-item");if(!item)return;e.preventDefault();touchItem=item;const rect=item.getBoundingClientRect();touchOffsetY=e.touches[0].clientY-rect.top;item.classList.add("dragging");touchClone=item.cloneNode(true);Object.assign(touchClone.style,{position:"fixed",left:rect.left+"px",width:rect.width+"px",top:(e.touches[0].clientY-touchOffsetY)+"px",opacity:".85",zIndex:"999",pointerEvents:"none",border:"2px solid var(--yellow)",borderRadius:"12px",background:"var(--card2)",boxShadow:"0 8px 32px #0008"});document.body.appendChild(touchClone);},{passive:false});
-  listEl.addEventListener("touchmove",e=>{if(!touchItem||!touchClone)return;e.preventDefault();const y=e.touches[0].clientY;touchClone.style.top=(y-touchOffsetY)+"px";const all=items().filter(i=>i!==touchItem);let closest=null,minD=Infinity;all.forEach(el=>{const r=el.getBoundingClientRect();const d=Math.abs(y-(r.top+r.height/2));if(d<minD){minD=d;closest=el;}});all.forEach(i=>i.classList.remove("drag-over"));if(closest){closest.classList.add("drag-over");const r=closest.getBoundingClientRect();if(y<r.top+r.height/2)listEl.insertBefore(touchItem,closest);else listEl.insertBefore(touchItem,closest.nextSibling);}},{passive:false});
+  let rafPending=false;
+  listEl.addEventListener("touchmove",e=>{if(!touchItem||!touchClone)return;e.preventDefault();const y=e.touches[0].clientY;touchClone.style.top=(y-touchOffsetY)+"px";if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;if(!touchItem)return;const all=items().filter(i=>i!==touchItem);let closest=null,minD=Infinity;all.forEach(el=>{const r=el.getBoundingClientRect();const d=Math.abs(y-(r.top+r.height/2));if(d<minD){minD=d;closest=el;}});all.forEach(i=>i.classList.remove("drag-over"));if(closest){closest.classList.add("drag-over");const r=closest.getBoundingClientRect();if(y<r.top+r.height/2)listEl.insertBefore(touchItem,closest);else listEl.insertBefore(touchItem,closest.nextSibling);}});},{passive:false});
   listEl.addEventListener("touchend",()=>{if(!touchItem)return;touchItem.classList.remove("dragging");items().forEach(i=>i.classList.remove("drag-over"));if(touchClone){document.body.removeChild(touchClone);touchClone=null;}setOrder(items().map(i=>i.dataset.id));refresh();touchItem=null;});
 }
 async function submitList(type){
@@ -376,8 +380,14 @@ function renderFriends(){
     const isMe=safeKey(userName)===key;
     const ft=f&&f.ranking?f.ranking.slice(0,3).map(id=>{const c=getC(id);return c?c.flag+" "+c.country:id;}).join(", "):"\u2013";
     const pt=p&&p.ranking?p.ranking.slice(0,3).map(id=>{const c=getC(id);return c?c.flag+" "+c.country:id;}).join(", "):"\u2013";
+    const fullFav=f&&f.ranking?f.ranking.map((id,i)=>{const c=getC(id);return c?`<div style="font-size:11px;padding:2px 0;color:${i<3?'var(--yellow)':'#ccd'}">${i<3?MEDALS[i]:'#'+(i+1)} ${c.flag} ${c.country}</div>`:''}).join(''):'';
+    const fullPred=p&&p.ranking?p.ranking.map((id,i)=>{const c=getC(id);return c?`<div style="font-size:11px;padding:2px 0;color:${i<3?'var(--green)':'#ccd'}">${i<3?MEDALS[i]:'#'+(i+1)} ${c.flag} ${c.country}</div>`:''}).join(''):'';
     const ps=fr&&p&&p.ranking?rankScore(p.ranking,fr):null;
-    return`<div class="fc"><div class="fh"><div class="favatar">${name[0].toUpperCase()}</div><div style="flex:1"><div class="fn">${name}${isMe?" (du)":""}</div><div class="fm">${f?"\u2764\ufe0f Fav ":""}${p?"\u{1F52E} Pred":""}</div></div>${ps!=null?`<div style="text-align:center"><div style="font-size:18px;font-weight:900;color:var(--green)">${ps}</div><div style="font-size:10px;color:var(--sub)">Pkt</div></div>`:""}</div><div style="font-size:11px;color:var(--sub);margin-bottom:3px">\u2764\ufe0f Top 3: <span style="color:var(--text)">${ft}</span></div><div style="font-size:11px;color:var(--sub)">\u{1F52E} Tippt auf: <span style="color:var(--green)">${pt}</span></div></div>`;
+    const uid='u'+Math.random().toString(36).substr(2,6);
+    return`<div class="fc"><div class="fh"><div class="favatar">${name[0].toUpperCase()}</div><div style="flex:1"><div class="fn">${name}${isMe?" (du)":""}</div><div class="fm">${f?"\u2764\ufe0f Fav ":""}${p?"\u{1F52E} Pred":""}</div></div>${ps!=null?`<div style="text-align:center"><div style="font-size:18px;font-weight:900;color:var(--green)">${ps}</div><div style="font-size:10px;color:var(--sub)">Pkt</div></div>`:""}</div>
+    ${fullFav?`<div style="margin-bottom:8px"><div style="font-size:11px;color:var(--sub);font-weight:700;margin-bottom:4px">\u2764\ufe0f FAVORITES RANKING:</div><div id="fav-${uid}" style="display:none">${fullFav}</div><div id="fav-prev-${uid}">${f&&f.ranking?f.ranking.slice(0,3).map(id=>{const c=getC(id);return c?'<span style="font-size:11px;color:var(--text);margin-right:6px">'+c.flag+' '+c.country+'</span>':''}).join(''):''}</div><button onclick="toggleRank('fav-${uid}','fav-prev-${uid}',this)" style="background:none;border:none;color:var(--yellow);font-size:11px;cursor:pointer;padding:2px 0;font-family:Nunito,sans-serif;font-weight:700">\u25bc Alle 25 anzeigen</button></div>`:''}
+    ${fullPred?`<div><div style="font-size:11px;color:var(--sub);font-weight:700;margin-bottom:4px">\u{1F52E} PREDICTIONS RANKING:</div><div id="pred-${uid}" style="display:none">${fullPred}</div><div id="pred-prev-${uid}">${p&&p.ranking?p.ranking.slice(0,3).map(id=>{const c=getC(id);return c?'<span style="font-size:11px;color:var(--green);margin-right:6px">'+c.flag+' '+c.country+'</span>':''}).join(''):''}</div><button onclick="toggleRank('pred-${uid}','pred-prev-${uid}',this)" style="background:none;border:none;color:var(--green);font-size:11px;cursor:pointer;padding:2px 0;font-family:Nunito,sans-serif;font-weight:700">\u25bc Alle 25 anzeigen</button></div>`:''}
+    </div>`;
   }).join("");
   if(fr){
     const pu=[...allKeys].filter(k=>preds[k]&&preds[k].ranking);
@@ -385,6 +395,15 @@ function renderFriends(){
     const fu=[...allKeys].filter(k=>favs[k]&&favs[k].ranking);
     if(fu.length){const s=fu.map(k=>({name:(favs[k].name||k),score:rankScore(favs[k].ranking,fr)})).sort((a,b)=>b.score-a.score);document.getElementById("lb-fav").style.display="block";document.getElementById("lb-fav").innerHTML=`<div class="lbtitle">\u2764\ufe0f Bester Musikgeschmack!</div>${s.map((u,i)=>`<div class="lbrow"><div class="lbm">${MEDALS[i]||"#"+(i+1)}</div><div class="lbn">${u.name}</div><div class="lbs">${u.score} Pkt</div></div>`).join("")}`;}
   }else{document.getElementById("lb-fav").style.display="none";document.getElementById("lb-pred").style.display="none";}
+}
+function toggleRank(fullId,prevId,btn){
+  const full=document.getElementById(fullId);
+  const prev=document.getElementById(prevId);
+  if(!full)return;
+  const isHidden=full.style.display==='none';
+  full.style.display=isHidden?'block':'none';
+  prev.style.display=isHidden?'none':'block';
+  btn.textContent=isHidden?'\u25b2 Weniger anzeigen':'\u25bc Alle 25 anzeigen';
 }
 function showMsg(id,type,txt){const e=document.getElementById(id);e.className="msg "+type;e.innerHTML=txt;e.style.display="block";if(type==="ok")setTimeout(()=>e.style.display="none",5000);}
 function copyLink(){navigator.clipboard.writeText(document.getElementById("sharelinktxt").textContent).then(()=>{const b=document.querySelector(".copybtn");b.textContent="\u2705 Kopiert!";setTimeout(()=>b.textContent="\u{1F4CB} Link kopieren",2000);});}
